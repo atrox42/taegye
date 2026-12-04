@@ -67,7 +67,7 @@ function SplashLine({ text }: { text: string }) {
       const load = document.fonts?.load ? document.fonts.load(spec) : Promise.resolve();
       Promise.all([ready, load]).then(() => {
         if (!cancelled) paint();
-      });
+      }).catch(() => {});
       paint();
     };
 

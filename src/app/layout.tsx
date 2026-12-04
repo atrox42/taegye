@@ -94,6 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <meta name="supported-color-schemes" content="light" />
         <meta name="theme-color" content="#FFFFFF" />
         <meta name="format-detection" content="telephone=no, email=no, address=no" />
+        <link rel="alternate" type="application/rss+xml" title="TAEGYE" href="/rss.xml" />
         <link rel="preload" href="/logo-taegye.png" as="image" />
         <link rel="preload" href="/ink-111.jpg" as="image" />
         <link rel="preload" href="/dim-black.png" as="image" />
