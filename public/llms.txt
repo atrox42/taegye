@@ -1,5 +1,5 @@
 TAEGYE (태계)
-https://taegye.vercel.app
+https://taegye.co.kr
 
 EN
 Structures where nature grows.
@@ -38,19 +38,19 @@ Drain Tower
 Drain Tower & Drain은 내부에 고이는 물을 효율적으로 배출하고, 바닥의 수분을 관리할 수 있도록 설계된 배수 보조 구조물입니다. 식물에 공급된 물이나 분무로 인해 바닥에 축적되는 잔여 수분을 필요에 따라 제거할 수 있으며, 과도한 수분 축적으로 인한 뿌리 손상과 배양토의 과습을 예방하는 데 도움을 줍니다. 바닥 구조와 사육장 크기에 따라 선택하여 설치할 수 있으며, 식물의 생육 환경을 보다 안정적으로 관리할 수 있도록 돕는 제품입니다.
 
 Products
-- Wall 212, HOLLOW(Translucent) — KRW 106,000 — https://taegye.vercel.app/new/silver
-- Wall 212, ODD(Indigo Purple) — KRW 86,000 — https://taegye.vercel.app/new/purple
-- Wall 212, VOID(Black) — KRW 86,000 — https://taegye.vercel.app/new/black
-- Wall 212, BUG(Bamboo Green) — KRW 86,000 — https://taegye.vercel.app/new/green
-- Wall 212, MIST(White) — KRW 86,000 — https://taegye.vercel.app/new/white
-- Oneport 141, ODD(Indigo Purple) — KRW 56,000 — https://taegye.vercel.app/new/mini-port-purple
-- Oneport 141, VOID(Black) — KRW 56,000 — https://taegye.vercel.app/new/mini-port-black
-- Oneport 141, MIST(White) — KRW 56,000 — https://taegye.vercel.app/new/mini-port-white
-- Starship 157, ODD(Indigo Purple) — KRW 36,000 — https://taegye.vercel.app/new/one-port-purple
-- Starship 157, VOID(Black) — KRW 36,000 — https://taegye.vercel.app/new/one-port-black
-- Starship 157, MIST(White) — KRW 36,000 — https://taegye.vercel.app/new/one-port-white
-- Cascade 600, HOLLOW(Translucent) — KRW 236,000 — https://taegye.vercel.app/new/cascade-silver
-- Cascade 600, VOID(Black) — KRW 197,000 — https://taegye.vercel.app/new/cascade-black
-- Drain Tower 80, VOID(Black) — KRW 9,000 — https://taegye.vercel.app/new/drain-tower-80
-- Drain Tower 40, VOID(Black) — KRW 5,000 — https://taegye.vercel.app/new/drain-tower-40
-- Drain Tower 20, VOID(Black) — KRW 3,000 — https://taegye.vercel.app/new/drain-tower-20
+- Wall 212, HOLLOW(Translucent) — KRW 106,000 — https://taegye.co.kr/new/silver
+- Wall 212, ODD(Indigo Purple) — KRW 86,000 — https://taegye.co.kr/new/purple
+- Wall 212, VOID(Black) — KRW 86,000 — https://taegye.co.kr/new/black
+- Wall 212, BUG(Bamboo Green) — KRW 86,000 — https://taegye.co.kr/new/green
+- Wall 212, MIST(White) — KRW 86,000 — https://taegye.co.kr/new/white
+- Oneport 141, ODD(Indigo Purple) — KRW 56,000 — https://taegye.co.kr/new/mini-port-purple
+- Oneport 141, VOID(Black) — KRW 56,000 — https://taegye.co.kr/new/mini-port-black
+- Oneport 141, MIST(White) — KRW 56,000 — https://taegye.co.kr/new/mini-port-white
+- Starship 157, ODD(Indigo Purple) — KRW 36,000 — https://taegye.co.kr/new/one-port-purple
+- Starship 157, VOID(Black) — KRW 36,000 — https://taegye.co.kr/new/one-port-black
+- Starship 157, MIST(White) — KRW 36,000 — https://taegye.co.kr/new/one-port-white
+- Cascade 600, HOLLOW(Translucent) — KRW 236,000 — https://taegye.co.kr/new/cascade-silver
+- Cascade 600, VOID(Black) — KRW 197,000 — https://taegye.co.kr/new/cascade-black
+- Drain Tower 80, VOID(Black) — KRW 9,000 — https://taegye.co.kr/new/drain-tower-80
+- Drain Tower 40, VOID(Black) — KRW 5,000 — https://taegye.co.kr/new/drain-tower-40
+- Drain Tower 20, VOID(Black) — KRW 3,000 — https://taegye.co.kr/new/drain-tower-20
