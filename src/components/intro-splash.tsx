@@ -27,9 +27,15 @@ export function IntroSplashController() {
     } catch {
       stored = false;
     }
-    const skip = queryFlag("intro", "skip") || queryFlag("promo", "hold") || (!shouldHold() && stored);
+    if (!shouldHold()) {
+      root.dataset.intro = "done";
+      window.dispatchEvent(new Event("taegye:intro-done"));
+      return;
+    }
 
-    if (!home || (skip && !shouldHold())) {
+    const skip = queryFlag("intro", "skip") || queryFlag("promo", "hold") || stored;
+
+    if (!home || skip) {
       root.dataset.intro = "done";
       window.dispatchEvent(new Event("taegye:intro-done"));
       return;
