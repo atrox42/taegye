@@ -4255,6 +4255,10 @@ button.site-menubar-toggle,
   padding-top: 14px;
 }
 
+.pdp-acc-row .pdp-spec-body:not(.is-collapsed) {
+  margin-top: -21px;
+}
+
 .pdp-acc-row .pdp-note,
 .pdp-acc-row .pdp-spec-line,
 .pdp-acc-row .pdp-spec-value,
