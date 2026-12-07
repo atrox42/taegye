@@ -236,7 +236,6 @@ export function ProductDetail({ product }: ProductDetailProps) {
           </div>
         </div>
       ) : null}
-      <PdpRelated product={product} />
       {product.category === "wall-kit" ? (
         <section className="pdp-video-guide" aria-label="식재 가이드">
           <h2 className="pdp-features-title" style={forceInkStyle}>
@@ -256,6 +255,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
           </video>
         </section>
       ) : null}
+      <PdpRelated product={product} />
       <PdpBuyBar product={product} family={family} showSwatches={showSwatches} />
     </article>
   );
