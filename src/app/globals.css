@@ -4252,13 +4252,7 @@ button.site-menubar-toggle,
 }
 
 .pdp-acc-row .pdp-spec-body-pad:not(:empty) {
-  padding-top: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .pdp-acc-row .pdp-spec-body-pad:not(:empty) {
-    padding-top: 2rem;
-  }
+  padding-top: 14px;
 }
 
 .pdp-acc-row .pdp-note,
