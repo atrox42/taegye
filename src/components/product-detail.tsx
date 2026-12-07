@@ -237,6 +237,25 @@ export function ProductDetail({ product }: ProductDetailProps) {
         </div>
       ) : null}
       <PdpRelated product={product} />
+      {product.category === "wall-kit" ? (
+        <section className="pdp-video-guide" aria-label="식재 가이드">
+          <h2 className="pdp-features-title" style={forceInkStyle}>
+            식재 가이드
+          </h2>
+          <video
+            className="pdp-video-guide-player"
+            controls
+            playsInline
+            preload="none"
+            poster="/videos/wall212-guide-poster.jpg"
+            muted
+            width={1920}
+            height={1080}
+          >
+            <source src="/videos/wall212-guide.mp4" type="video/mp4" />
+          </video>
+        </section>
+      ) : null}
       <PdpBuyBar product={product} family={family} showSwatches={showSwatches} />
     </article>
   );

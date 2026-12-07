@@ -4356,6 +4356,27 @@ button.site-menubar-toggle,
   overflow: hidden;
 }
 
+.pdp-video-guide {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 3.5rem;
+}
+
+.pdp-video-guide-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+  background-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .pdp-video-guide-player {
+    margin-top: 2rem;
+  }
+}
+
 .pdp-related-head {
   display: flex;
   align-items: center;
@@ -4516,7 +4537,8 @@ button.site-menubar-toggle,
     max-width: 520px;
   }
 
-  .pdp-atelier > .pdp-related {
+  .pdp-atelier > .pdp-related,
+  .pdp-atelier > .pdp-video-guide {
     grid-column: 2 / 4;
     width: 100%;
   }
