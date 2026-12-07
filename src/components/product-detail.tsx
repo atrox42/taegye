@@ -237,9 +237,9 @@ export function ProductDetail({ product }: ProductDetailProps) {
         </div>
       ) : null}
       {product.category === "wall-kit" ? (
-        <section className="pdp-video-guide" aria-label="식재 가이드">
-          <h2 className="pdp-features-title" style={forceInkStyle}>
-            식재 가이드
+        <section className="pdp-video-guide" aria-label="Planting Guide">
+          <h2 className="pdp-section-title" style={forceInkStyle}>
+            Planting Guide
           </h2>
           <video
             className="pdp-video-guide-player"
