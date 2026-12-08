@@ -35,6 +35,12 @@ const DELIVERY_LINES = [
   "보내실 곳 : 서울특별시 강서구 화곡로42나길 6-3 (전원파스텔) 403호 (우 : 07678)",
 ] as const;
 
+const STARSHIP_DETAIL: Record<string, { src: string; alt: string }> = {
+  "one-port-black": { src: "/products/starship157-detail-black.png", alt: "Starship 157 Black 상세 이미지" },
+  "one-port-purple": { src: "/products/starship157-detail-purple.png", alt: "Starship 157 Purple 상세 이미지" },
+  "one-port-white": { src: "/products/starship157-detail-white.png", alt: "Starship 157 White 상세 이미지" },
+};
+
 /** Color-matched Wall 212 detail sheets. Hero body color verified against each file. */
 const WALL212_DETAIL: Record<string, { src: string; alt: string }> = {
   black: { src: "/products/wall212-detail-black.png", alt: "Wall 212 Black 상세 이미지" },
@@ -289,6 +295,19 @@ export function ProductDetail({ product }: ProductDetailProps) {
           >
             <source src="/videos/wall212-guide.mp4" type="video/mp4" />
           </video>
+        </section>
+      ) : null}
+      {STARSHIP_DETAIL[product.id] ? (
+        <section className="pdp-detail-sheet">
+          {/* eslint-disable-next-line @next/next/no-img-element -- long color detail sheet stays the committed raster */}
+          <img
+            src={STARSHIP_DETAIL[product.id].src}
+            alt={STARSHIP_DETAIL[product.id].alt}
+            width={1696}
+            height={17824}
+            loading="lazy"
+            decoding="async"
+          />
         </section>
       ) : null}
       <PdpColumnBalance />
