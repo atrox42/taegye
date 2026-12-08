@@ -28,6 +28,13 @@ type ProductDetailProps = {
   product: NewProduct;
 };
 
+const DELIVERY_LINES = [
+  "판매자 지정 택배사 : 우체국택배",
+  "반품배송비 : 편도 3,000원 (최초 배송비 무료인 경우 6,000원 부과)",
+  "교환배송비 : 6,000원",
+  "보내실 곳 : 서울특별시 강서구 화곡로42나길 6-3 (전원파스텔) 403호 (우 : 07678)",
+] as const;
+
 /** Color-matched Wall 212 detail sheets. Hero body color verified against each file. */
 const WALL212_DETAIL: Record<string, { src: string; alt: string }> = {
   black: { src: "/products/wall212-detail-black.jpg", alt: "Wall 212 Black 상세 이미지" },
@@ -219,6 +226,15 @@ export function ProductDetail({ product }: ProductDetailProps) {
                     </>
                   ) : null}
                 </>
+              ) : null}
+              {section.key === "delivery" ? (
+                <div className="pdp-delivery-lines">
+                  {DELIVERY_LINES.map((line) => (
+                    <p key={line} lang="ko" className="pdp-note pdp-spec-line" style={forceInkStyle}>
+                      {line}
+                    </p>
+                  ))}
+                </div>
               ) : null}
             </PdpAccordion>
           ))}
