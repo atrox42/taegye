@@ -4370,10 +4370,10 @@ button.site-menubar-toggle,
 
 .pdp-detail-video {
   position: absolute;
-  left: calc(308 / 1696 * 100%);
-  top: calc(15540 / 22934 * 100%);
-  width: calc(1080 / 1696 * 100%);
-  height: calc(600 / 22934 * 100%);
+  left: calc(146 / 1696 * 100%);
+  top: calc(15450 / 22934 * 100%);
+  width: calc(1404 / 1696 * 100%);
+  height: calc(780 / 22934 * 100%);
   margin: 0;
   object-fit: cover;
   background-color: transparent;
