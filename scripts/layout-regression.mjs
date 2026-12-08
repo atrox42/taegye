@@ -912,7 +912,12 @@ async function runBrowser() {
           key: "delivery",
           label: "Delivery & Return",
           value: "",
-          lines: [],
+          lines: [
+            "판매자 지정 택배사 : 우체국택배",
+            "반품배송비 : 편도 3,000원 (최초 배송비 무료인 경우 6,000원 부과)",
+            "교환배송비 : 6,000원",
+            "보내실 곳 : 서울특별시 강서구 화곡로42나길 6-3 (전원파스텔) 403호 (우 : 07678)",
+          ],
         },
       ]);
       assert.equal(await page.$eval(".pdp-buy", (el) => (el.textContent || "").includes("준비 중")), false);
@@ -1399,7 +1404,14 @@ async function runBrowser() {
                 ...(id.startsWith("cascade-") ? [["subhead", "Notes"], ...cascadeLines.temperature] : []),
               ]),
             }),
-            section("delivery", "Delivery & Return"),
+            section("delivery", "Delivery & Return", {
+              lines: specLines([
+                ["line", "판매자 지정 택배사 : 우체국택배"],
+                ["line", "반품배송비 : 편도 3,000원 (최초 배송비 무료인 경우 6,000원 부과)"],
+                ["line", "교환배송비 : 6,000원"],
+                ["line", "보내실 곳 : 서울특별시 강서구 화곡로42나길 6-3 (전원파스텔) 403호 (우 : 07678)"],
+              ]),
+            }),
           ],
           `${id} specs`,
         );

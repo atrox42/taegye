@@ -4472,13 +4472,13 @@ button.site-menubar-toggle,
 }
 
 .pdp-acc-row .pdp-specsheet-table {
-  margin-top: 1rem;
+  margin-top: -8px;
+  border-top: 0;
 }
 
-@media (min-width: 768px) {
-  .pdp-acc-row .pdp-specsheet-table {
-    margin-top: 1.5rem;
-  }
+.pdp-delivery-lines {
+  display: flex;
+  flex-direction: column;
 }
 
 .pdp-acc-row .pdp-specsheet-table th,
