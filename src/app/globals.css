@@ -4363,6 +4363,22 @@ button.site-menubar-toggle,
   height: auto;
 }
 
+.pdp-detail-frame {
+  position: relative;
+  width: 100%;
+}
+
+.pdp-detail-video {
+  position: absolute;
+  left: calc(308 / 1696 * 100%);
+  top: calc(15540 / 22934 * 100%);
+  width: calc(1080 / 1696 * 100%);
+  height: calc(600 / 22934 * 100%);
+  margin: 0;
+  object-fit: cover;
+  background-color: transparent;
+}
+
 .pdp-video-guide-player {
   display: block;
   width: 100%;

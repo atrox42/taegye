@@ -267,34 +267,30 @@ export function ProductDetail({ product }: ProductDetailProps) {
       ) : null}
       {product.category === "wall-kit" && WALL212_DETAIL[product.id] ? (
         <section className="pdp-detail-sheet">
-          {/* eslint-disable-next-line @next/next/no-img-element -- long color detail sheet stays the committed raster */}
-          <img
-            src={WALL212_DETAIL[product.id].src}
-            alt={WALL212_DETAIL[product.id].alt}
-            width={1696}
-            height={22934}
-            loading="lazy"
-            decoding="async"
-          />
-        </section>
-      ) : null}
-      {product.category === "wall-kit" ? (
-        <section className="pdp-video-guide" aria-label="Planting Guide">
-          <h2 className="pdp-section-title" style={forceInkStyle}>
-            Planting Guide
-          </h2>
-          <video
-            className="pdp-video-guide-player"
-            controls
-            playsInline
-            preload="none"
-            poster="/videos/wall212-guide-poster.jpg"
-            muted
-            width={1920}
-            height={1080}
-          >
-            <source src="/videos/wall212-guide.mp4" type="video/mp4" />
-          </video>
+          <div className="pdp-detail-frame">
+            {/* eslint-disable-next-line @next/next/no-img-element -- long color detail sheet stays the committed raster */}
+            <img
+              src={WALL212_DETAIL[product.id].src}
+              alt={WALL212_DETAIL[product.id].alt}
+              width={1696}
+              height={22934}
+              loading="lazy"
+              decoding="async"
+            />
+            <video
+              className="pdp-detail-video"
+              muted
+              autoPlay
+              loop
+              playsInline
+              preload="metadata"
+              poster="/videos/wall212-guide-poster.jpg"
+              width={1080}
+              height={600}
+            >
+              <source src="/videos/wall212-guide.mp4" type="video/mp4" />
+            </video>
+          </div>
         </section>
       ) : null}
       {STARSHIP_DETAIL[product.id] ? (
