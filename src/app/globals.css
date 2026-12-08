@@ -4051,15 +4051,9 @@ button.site-menubar-toggle,
 }
 
 .pdp-features-list {
-  margin: 1.5rem 0 0;
+  margin: 7px 0 0;
   padding: 0;
   list-style: none;
-}
-
-@media (min-width: 768px) {
-  .pdp-features-list {
-    margin-top: 2rem;
-  }
 }
 
 .pdp-measure {
@@ -4256,7 +4250,7 @@ button.site-menubar-toggle,
 }
 
 .pdp-acc-row .pdp-spec-body:not(.is-collapsed) {
-  margin-top: -21px;
+  margin-top: -14px;
 }
 
 .pdp-acc-row .pdp-note,
@@ -4355,11 +4349,18 @@ button.site-menubar-toggle,
   overflow: hidden;
 }
 
+.pdp-detail-sheet,
 .pdp-video-guide {
   width: 100%;
   max-width: 100%;
   min-width: 0;
   margin-top: 3.5rem;
+}
+
+.pdp-detail-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .pdp-video-guide-player {
@@ -4537,6 +4538,7 @@ button.site-menubar-toggle,
   }
 
   .pdp-atelier > .pdp-related,
+  .pdp-atelier > .pdp-detail-sheet,
   .pdp-atelier > .pdp-video-guide {
     grid-column: 2 / 4;
     width: 100%;
