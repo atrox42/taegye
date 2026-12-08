@@ -37,11 +37,11 @@ const DELIVERY_LINES = [
 
 /** Color-matched Wall 212 detail sheets. Hero body color verified against each file. */
 const WALL212_DETAIL: Record<string, { src: string; alt: string }> = {
-  black: { src: "/products/wall212-detail-black.jpg", alt: "Wall 212 Black 상세 이미지" },
-  green: { src: "/products/wall212-detail-green.jpg", alt: "Wall 212 Green 상세 이미지" },
-  white: { src: "/products/wall212-detail-white.jpg", alt: "Wall 212 White 상세 이미지" },
-  silver: { src: "/products/wall212-detail-silver.jpg", alt: "Wall 212 Silver 상세 이미지" },
-  purple: { src: "/products/wall212-detail-purple.jpg", alt: "Wall 212 Purple 상세 이미지" },
+  black: { src: "/products/wall212-detail-black.png", alt: "Wall 212 Black 상세 이미지" },
+  green: { src: "/products/wall212-detail-green.png", alt: "Wall 212 Green 상세 이미지" },
+  white: { src: "/products/wall212-detail-white.png", alt: "Wall 212 White 상세 이미지" },
+  silver: { src: "/products/wall212-detail-silver.png", alt: "Wall 212 Silver 상세 이미지" },
+  purple: { src: "/products/wall212-detail-purple.png", alt: "Wall 212 Purple 상세 이미지" },
 };
 
 function ProductHero({
@@ -265,8 +265,8 @@ export function ProductDetail({ product }: ProductDetailProps) {
           <img
             src={WALL212_DETAIL[product.id].src}
             alt={WALL212_DETAIL[product.id].alt}
-            width={848}
-            height={11467}
+            width={1696}
+            height={22934}
             loading="lazy"
             decoding="async"
           />
