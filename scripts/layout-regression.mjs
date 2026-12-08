@@ -906,7 +906,7 @@ async function runBrowser() {
           key: "details",
           label: "Details",
           value: "",
-          lines: ["Product specifications"],
+          lines: [],
         },
         {
           key: "delivery",
@@ -1396,7 +1396,6 @@ async function runBrowser() {
             }),
             section("details", "Details", {
               lines: specLines([
-                ["subhead", "Product specifications"],
                 ...(id.startsWith("cascade-") ? [["subhead", "Notes"], ...cascadeLines.temperature] : []),
               ]),
             }),

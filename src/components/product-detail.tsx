@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { PdpBuyBar } from "@/components/pdp-buy-bar";
+import { PdpColumnBalance } from "@/components/pdp-column-balance";
 import { PdpGallery } from "@/components/pdp-gallery";
 import { PdpAccordion } from "@/components/pdp-spec-section";
 import { PdpRelated } from "@/components/pdp-related";
@@ -25,6 +26,15 @@ import {
 
 type ProductDetailProps = {
   product: NewProduct;
+};
+
+/** Color-matched Wall 212 detail sheets. Hero body color verified against each file. */
+const WALL212_DETAIL: Record<string, { src: string; alt: string }> = {
+  black: { src: "/products/wall212-detail-black.jpg", alt: "Wall 212 Black 상세 이미지" },
+  green: { src: "/products/wall212-detail-green.jpg", alt: "Wall 212 Green 상세 이미지" },
+  white: { src: "/products/wall212-detail-white.jpg", alt: "Wall 212 White 상세 이미지" },
+  silver: { src: "/products/wall212-detail-silver.jpg", alt: "Wall 212 Silver 상세 이미지" },
+  purple: { src: "/products/wall212-detail-purple.jpg", alt: "Wall 212 Purple 상세 이미지" },
 };
 
 function ProductHero({
@@ -197,9 +207,6 @@ export function ProductDetail({ product }: ProductDetailProps) {
               ) : null}
               {section.key === "details" ? (
                 <>
-                  <p className="pdp-spec-subhead" style={forceInkStyle}>
-                    Product specifications
-                  </p>
                   <PdpSpecTable product={product} />
                   {notes ? (
                     <>
@@ -236,6 +243,19 @@ export function ProductDetail({ product }: ProductDetailProps) {
           </div>
         </div>
       ) : null}
+      {product.category === "wall-kit" && WALL212_DETAIL[product.id] ? (
+        <section className="pdp-detail-sheet">
+          {/* eslint-disable-next-line @next/next/no-img-element -- long color detail sheet stays the committed raster */}
+          <img
+            src={WALL212_DETAIL[product.id].src}
+            alt={WALL212_DETAIL[product.id].alt}
+            width={848}
+            height={11467}
+            loading="lazy"
+            decoding="async"
+          />
+        </section>
+      ) : null}
       {product.category === "wall-kit" ? (
         <section className="pdp-video-guide" aria-label="Planting Guide">
           <h2 className="pdp-section-title" style={forceInkStyle}>
@@ -255,6 +275,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
           </video>
         </section>
       ) : null}
+      <PdpColumnBalance />
       <PdpRelated product={product} />
       <PdpBuyBar product={product} family={family} showSwatches={showSwatches} />
     </article>
