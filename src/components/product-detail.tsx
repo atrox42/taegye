@@ -36,18 +36,18 @@ const DELIVERY_LINES = [
 ] as const;
 
 const STARSHIP_DETAIL: Record<string, { src: string; alt: string }> = {
-  "one-port-black": { src: "/products/starship157-detail-black.png", alt: "Starship 157 Black 상세 이미지" },
-  "one-port-purple": { src: "/products/starship157-detail-purple.png", alt: "Starship 157 Purple 상세 이미지" },
-  "one-port-white": { src: "/products/starship157-detail-white.png", alt: "Starship 157 White 상세 이미지" },
+  "one-port-black": { src: "/products/starship157-detail-black.png", alt: "Starship 157 VOID 상세 이미지" },
+  "one-port-purple": { src: "/products/starship157-detail-purple.png", alt: "Starship 157 ODD 상세 이미지" },
+  "one-port-white": { src: "/products/starship157-detail-white.png", alt: "Starship 157 MIST 상세 이미지" },
 };
 
 /** Color-matched Wall 212 detail sheets. Hero body color verified against each file. */
 const WALL212_DETAIL: Record<string, { src: string; alt: string }> = {
-  black: { src: "/products/wall212-detail-black.png", alt: "Wall 212 Black 상세 이미지" },
-  green: { src: "/products/wall212-detail-green.png", alt: "Wall 212 Green 상세 이미지" },
-  white: { src: "/products/wall212-detail-white.png", alt: "Wall 212 White 상세 이미지" },
-  silver: { src: "/products/wall212-detail-silver.png", alt: "Wall 212 Silver 상세 이미지" },
-  purple: { src: "/products/wall212-detail-purple.png", alt: "Wall 212 Purple 상세 이미지" },
+  black: { src: "/products/wall212-detail-black.png", alt: "Wall 212 VOID 상세 이미지" },
+  green: { src: "/products/wall212-detail-green.png", alt: "Wall 212 BUG 상세 이미지" },
+  white: { src: "/products/wall212-detail-white.png", alt: "Wall 212 MIST 상세 이미지" },
+  silver: { src: "/products/wall212-detail-silver.png", alt: "Wall 212 HOLLOW 상세 이미지" },
+  purple: { src: "/products/wall212-detail-purple.png", alt: "Wall 212 ODD 상세 이미지" },
 };
 
 function ProductHero({

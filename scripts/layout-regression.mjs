@@ -1357,7 +1357,7 @@ async function runBrowser() {
         assert.equal(report.color, colorName, `${id} color`);
         assert.equal(report.price, price, `${id} price`);
         const expectedNote = id.startsWith("cascade-")
-          ? "Cascade는 물이 흐르는 폭포를 구현할 수 있도록 설계된 DIY 여과 시스템 구조물입니다. 내부 여과 공간과 물의 순환 구조를 기반으로 실제 물이 흐르는 폭포를 연출할 수 있으며, 사용자가 구조물 외부에 돌과 배양토 등 다양한 자연 소재를 직접 부착하여 원하는 형태로 제작할 수 있습니다. 이끼와 습한 환경을 선호하는 식물을 함께 식재할 수 있어 팔루다리움 등 다양한 생태 환경에 활용할 수 있습니다. 여과 기능과 자유로운 조형 작업을 결합하여 사용자만의 폭포 환경을 구성할 수 있는 제품입니다."
+          ? "Cascade는 물이 흐르는 폭포를 구현할 수 있도록 설계된 DIY 여과 시스템 구조물입니다. 내부 여과 공간과 물의 순환 구조를 기반으로 실제 물이 흐르는 폭포를 연출할 수 있으며, 사용자가 구조물 외부에 돌과 배양토 등 다양한 자연 소재를 직접 부착하여 원하는 형태로 제작할 수 있습니다. 이끼와 습한 환경을 선호하는 식물을 함께 식재할 수 있어 비바리움 등 다양한 생태 환경에 활용할 수 있습니다. 여과 기능과 자유로운 조형 작업을 결합하여 사용자만의 폭포 환경을 구성할 수 있는 제품입니다."
           : id.startsWith("drain-tower")
             ? "Drain Tower & Drain은 내부에 고이는 물을 효율적으로 배출하고, 바닥의 수분을 관리할 수 있도록 설계된 배수 보조 구조물입니다. 식물에 공급된 물이나 분무로 인해 바닥에 축적되는 잔여 수분을 필요에 따라 제거할 수 있으며, 과도한 수분 축적으로 인한 뿌리 손상과 배양토의 과습을 예방하는 데 도움을 줍니다. 바닥 구조와 사육장 크기에 따라 선택하여 설치할 수 있으며, 식물의 생육 환경을 보다 안정적으로 관리할 수 있도록 돕는 제품입니다."
             : "Oneport는 사각 트레이 안에 놓인 테이퍼진 사각 식물 포트입니다. 하나의 식물을 독립적으로 관리할 수 있도록 설계되었으며, 식물의 형태와 성장 과정을 가까이에서 관찰할 수 있습니다.";
@@ -3152,16 +3152,10 @@ async function runBrowser() {
     async function withSplash(browser, viewport, fn) {
       const page = await browser.newPage();
       await page.setViewport(viewport);
-      await page.goto(`${BASE}/?intro=hold&promo=skip`, {
+      await page.goto(`${BASE}/?promo=skip`, {
         waitUntil: "load",
         timeout: 60000,
       });
-      await page.waitForSelector(".site-splash-copy");
-      await page.waitForFunction(
-        () => document.querySelector(".site-splash-line.is-painted"),
-        { timeout: 15000 },
-      );
-      await new Promise((resolve) => setTimeout(resolve, 200));
       try {
         return await fn(page);
       } finally {
@@ -3175,45 +3169,18 @@ async function runBrowser() {
     ]) {
       await withSplash(browser, vp, async (page) => {
         const report = await page.evaluate(() => {
-          const copy = document.querySelector(".site-splash-copy");
-          const s = copy ? getComputedStyle(copy) : null;
-          const canvas = document.querySelector(".site-splash-type");
-          let ink = null;
-          if (canvas instanceof HTMLCanvasElement && canvas.width > 2) {
-            const ctx = canvas.getContext("2d");
-            const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            let best = null;
-            let dark = 999;
-            for (let i = 0; i < data.length; i += 4) {
-              if (data[i + 3] < 200) continue;
-              const v = data[i] + data[i + 1] + data[i + 2];
-              if (v < dark) {
-                dark = v;
-                best = [data[i], data[i + 1], data[i + 2], data[i + 3]];
-              }
-            }
-            ink = best;
-          }
+          const splash = document.querySelector(".site-splash");
+          const html = document.documentElement.outerHTML;
           return {
-            text: (copy?.textContent || "").replace(/\s+/g, " ").trim(),
-            fontSize: s?.fontSize || "",
-            letterSpacing: s?.letterSpacing || "",
-            splashDisplay: getComputedStyle(document.querySelector(".site-splash")).display,
-            painted: document.querySelectorAll(".site-splash-line.is-painted").length,
-            ink,
+            splashDisplay: splash ? getComputedStyle(splash).display : "missing",
+            copy: Boolean(document.querySelector(".site-splash-copy")),
+            forbidden: html.includes("TAEGYE-RIUM") || html.includes("ALL TAEGYE"),
           };
         });
-        assert.match(report.text, /ALL/);
-        assert.match(report.text, /TAEGYE-RIUM/);
-        assert.equal(report.splashDisplay, "flex");
-        assert.equal(report.painted, 2);
-        const fs = parseFloat(report.fontSize);
-        const ls = parseFloat(report.letterSpacing);
-        assert.ok(Math.abs(fs - 18.4) < 0.05, `${name} font-size ${report.fontSize}`);
-        assert.ok(Math.abs(ls - 1.1776) < 0.05, `${name} letter-spacing ${report.letterSpacing}`);
-        assert.ok(report.ink, `${name}: no black canvas pixels`);
-        assert.ok(report.ink[0] <= 8 && report.ink[1] <= 8 && report.ink[2] <= 8, `${name}: not black ${report.ink}`);
-        console.log(`ok  splash ${name}: ${report.fontSize} / ${report.letterSpacing}, canvas black`);
+        assert.equal(report.copy, false, `${name}: splash copy should be absent`);
+        assert.equal(report.forbidden, false, `${name}: forbidden splash words in HTML`);
+        assert.equal(report.splashDisplay, "none", `${name}: splash stays hidden on initial load`);
+        console.log(`ok  splash ${name}: hidden, no TAEGYE-RIUM`);
       });
     }
   } finally {
