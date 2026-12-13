@@ -1,7 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { WhiteSurfaceFill } from "@/components/white-surface-fill";
 import { forceWhiteStyle } from "@/lib/force-white";
+import { NOT_FOUND_DESCRIPTION, NOT_FOUND_TITLE, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: NOT_FOUND_TITLE,
+  description: NOT_FOUND_DESCRIPTION,
+  path: "/",
+  index: false,
+  canonical: false,
+});
 
 export default function NotFound() {
   return (

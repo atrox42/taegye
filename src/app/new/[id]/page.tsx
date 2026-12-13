@@ -28,6 +28,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <>
+      <meta property="og:type" content="product" />
       <JsonLd data={productJsonLd(product)} />
       <ProductDetail product={product} />
     </>

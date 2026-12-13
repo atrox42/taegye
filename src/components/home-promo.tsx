@@ -142,7 +142,14 @@ export function HomePromo() {
     <div className="site-promo" role="presentation">
       <div className="site-promo-dim" aria-hidden />
       {/* eslint-disable-next-line @next/next/no-img-element -- dark raster dimmer skips Force Dark invert */}
-      <img src={DIM_BLACK_PNG_SRC} alt="" aria-hidden className="site-promo-dim-bitmap" />
+      <img
+        src={DIM_BLACK_PNG_SRC}
+        alt=""
+        aria-hidden
+        className="site-promo-dim-bitmap"
+        width={8}
+        height={8}
+      />
       <div className="site-promo-card" role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <CanvasWhitePlate />
         <div className="site-promo-visual">

@@ -3,13 +3,13 @@ import type { Metadata } from "next";
 import { HomeHero } from "@/components/home-hero";
 import { HomeNewIn } from "@/components/home-new-in";
 import { parseHeroScales, shuffleHeroScales } from "@/lib/hero-scale";
-import { HOME_DESCRIPTION, pageMetadata } from "@/lib/seo";
-import { SITE_NAME, SITE_NAME_KR } from "@/lib/site";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
+import { HERO_CLIPS } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${SITE_NAME} (${SITE_NAME_KR})`,
+  title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   path: "/",
   image: "/og.jpg",
@@ -27,6 +27,8 @@ export default async function HomePage({
 
   return (
     <>
+      <h1 className="sr-only">{HOME_TITLE}</h1>
+      <link rel="preload" as="image" href={HERO_CLIPS[0].poster} fetchPriority="high" />
       <HomeHero scales={scales} />
       <HomeNewIn />
     </>

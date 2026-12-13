@@ -6,7 +6,6 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { CanvasWhitePlate } from "@/components/canvas-white-plate";
 import { ScrollManager } from "@/components/scroll-manager";
-import { SplashCopy } from "@/components/splash-copy";
 import { WhiteBitmapLayer } from "@/components/white-bitmap-layer";
 import { forceWhiteStyle } from "@/lib/force-white";
 
@@ -29,7 +28,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <FloatLogo />
       <div className="site-splash" role="presentation" aria-hidden>
         <CanvasWhitePlate />
-        <SplashCopy />
       </div>
       <IntroSplashController />
       <HomePromo />

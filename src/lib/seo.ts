@@ -5,18 +5,20 @@ import {
   CONTACT_EMAIL,
   FAQ_ITEMS,
   INSTAGRAM_URL,
-  NEW_PRODUCTS,
   SITE_DESCRIPTION,
   SITE_NAME,
+  SITE_NAME_KR,
   SITE_URL,
   STORE_URL,
   PRODUCT_SPEC_LABELS,
   PRODUCT_SPEC_SECTIONS,
-  productNote,
-  productNoteLead,
+  productColorName,
+  productFamilyLabel,
   productSpecSectionBody,
   productSpecValue,
+  productsInFamily,
   type NewProduct,
+  type NewProductCategoryId,
 } from "@/lib/site";
 
 export function absoluteUrl(path = "/"): string {
@@ -35,8 +37,78 @@ export function productImagePath(product: NewProduct): string {
   return (product.mossSrc ?? product.emptySrc).split("?")[0];
 }
 
+/** Korean product type for titles and snippets. Cascade uses 비바리움. */
+const PRODUCT_TYPE_KR: Record<NewProductCategoryId, string> = {
+  "wall-kit": "이끼 테라리움",
+  "mini-port": "식물 포트",
+  "one-port": "열대식물 재배 구조",
+  cascade: "비바리움",
+  "drain-tower": "배수 구조물",
+};
+
+const COLOR_KR: Record<string, string> = {
+  HOLLOW: "반투명",
+  ODD: "인디고 퍼플",
+  VOID: "블랙",
+  BUG: "뱀부 그린",
+  MIST: "화이트",
+};
+
+const PRODUCT_GROUP_ID: Record<NewProductCategoryId, string> = {
+  "wall-kit": "wall-212",
+  "mini-port": "oneport-141",
+  "one-port": "starship-157",
+  cascade: "cascade-600",
+  "drain-tower": "drain-tower",
+};
+
+const SHIPPING_DETAILS = {
+  "@type": "OfferShippingDetails",
+  shippingDestination: {
+    "@type": "DefinedRegion",
+    addressCountry: "KR",
+  },
+  shippingRate: {
+    "@type": "MonetaryAmount",
+    value: "3000",
+    currency: "KRW",
+  },
+  freeShippingThreshold: {
+    "@type": "MonetaryAmount",
+    value: "50000",
+    currency: "KRW",
+  },
+} as const;
+
+const SELLER = {
+  "@type": "Organization",
+  name: `${SITE_NAME} ${SITE_NAME_KR}`,
+} as const;
+
+export function productSku(product: NewProduct): string {
+  return `TAEGYE-${product.id}`.toUpperCase();
+}
+
+export function productSeoTitle(product: NewProduct): string {
+  const typeKr = PRODUCT_TYPE_KR[product.category];
+  return `${productFamilyLabel(product)} ${productColorName(product)} — ${typeKr} | ${SITE_NAME} ${SITE_NAME_KR}`;
+}
+
+/** Unique per color: model, finish, Korean color, dimensions, and price. */
+export function productSeoDescription(product: NewProduct): string {
+  const model = productFamilyLabel(product);
+  const color = productColorName(product);
+  const typeKr = PRODUCT_TYPE_KR[product.category];
+  const code = color.match(/^(HOLLOW|ODD|VOID|BUG|MIST)/)?.[1] ?? "";
+  const colorKr = COLOR_KR[code] ?? "";
+  const dimensions = productSpecValue(product, "dimensions");
+  const price = product.price ?? "";
+  const detail = [colorKr, dimensions, price].filter((part) => part.length > 0).join(", ");
+  return `${model} ${color} — ${typeKr}. ${detail}. TAEGYE 태계.`;
+}
+
 export function productDescription(product: NewProduct): string {
-  return productNoteLead(product);
+  return productSeoDescription(product);
 }
 
 export function pageMetadata({
@@ -46,7 +118,9 @@ export function pageMetadata({
   image,
   imageWidth,
   imageHeight,
-  type = "website",
+  ogType = "website",
+  index = true,
+  canonical = true,
 }: {
   title: string;
   description: string;
@@ -54,7 +128,9 @@ export function pageMetadata({
   image?: string;
   imageWidth?: number;
   imageHeight?: number;
-  type?: "website" | "article";
+  ogType?: "website" | "product";
+  index?: boolean;
+  canonical?: boolean;
 }): Metadata {
   const url = absoluteUrl(path);
   const ogImage = absoluteUrl(image ?? "/logo-taegye.png");
@@ -66,13 +142,15 @@ export function pageMetadata({
   return {
     title: { absolute: fullTitle },
     description,
-    alternates: { canonical: url },
+    ...(index ? {} : { robots: { index: false, follow: true } }),
+    ...(canonical ? { alternates: { canonical: url } } : {}),
     openGraph: {
+      locale: "ko_KR",
       title: fullTitle,
       description,
       url,
-      siteName: SITE_NAME,
-      type,
+      siteName: `${SITE_NAME} ${SITE_NAME_KR}`,
+      ...(ogType === "website" ? { type: "website" as const } : {}),
       images: imageEntry,
     },
     twitter: {
@@ -86,10 +164,11 @@ export function pageMetadata({
 
 export function productMetadata(product: NewProduct): Metadata {
   return pageMetadata({
-    title: `${product.name} | ${SITE_NAME}`,
-    description: productDescription(product),
+    title: productSeoTitle(product),
+    description: productSeoDescription(product),
     path: `/new/${product.id}`,
     image: productImagePath(product),
+    ogType: "product",
   });
 }
 
@@ -100,6 +179,7 @@ export function organizationJsonLd() {
       {
         "@type": "Organization",
         name: SITE_NAME,
+        alternateName: SITE_NAME_KR,
         url: SITE_URL,
         logo: absoluteUrl("/logo-taegye.png"),
         sameAs: [INSTAGRAM_URL, STORE_URL],
@@ -107,14 +187,28 @@ export function organizationJsonLd() {
       {
         "@type": "WebSite",
         name: SITE_NAME,
+        alternateName: SITE_NAME_KR,
         url: SITE_URL,
       },
     ],
   };
 }
 
-export function productJsonLd(product: NewProduct) {
+function productOffer(product: NewProduct) {
   const price = offerPrice(product.price);
+  const url = absoluteUrl(`/new/${product.id}`);
+  return {
+    "@type": "Offer",
+    ...(price ? { price, priceCurrency: "KRW" } : {}),
+    availability: "https://schema.org/InStock",
+    itemCondition: "https://schema.org/NewCondition",
+    url,
+    seller: SELLER,
+    shippingDetails: SHIPPING_DETAILS,
+  };
+}
+
+function productNode(product: NewProduct) {
   const url = absoluteUrl(`/new/${product.id}`);
   const dimension = productSpecValue(product, "dimensions");
   const specs = [
@@ -127,20 +221,46 @@ export function productJsonLd(product: NewProduct) {
     }),
   ];
   return {
-    "@context": "https://schema.org",
     "@type": "Product",
+    "@id": url,
     name: product.name,
-    description: productNote(product),
+    sku: productSku(product),
+    color: productColorName(product),
+    description: productSeoDescription(product),
     brand: { "@type": "Brand", name: SITE_NAME },
     image: absoluteUrl(productImagePath(product)),
     url,
     ...(specs.length ? { additionalProperty: specs } : {}),
-    offers: {
-      "@type": "Offer",
-      ...(price ? { price, priceCurrency: "KRW" } : {}),
-      availability: "https://schema.org/InStock",
-      url,
-    },
+    offers: productOffer(product),
+  };
+}
+
+export function productJsonLd(product: NewProduct) {
+  const family = productsInFamily(product);
+  const colors = new Set(family.map((item) => productColorName(item)));
+  const url = absoluteUrl(`/new/${product.id}`);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "홈", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "제품", item: absoluteUrl("/new") },
+          { "@type": "ListItem", position: 3, name: product.name, item: url },
+        ],
+      },
+      ...family.map((item) => productNode(item)),
+      {
+        "@type": "ProductGroup",
+        name: productFamilyLabel(product),
+        productGroupID: PRODUCT_GROUP_ID[product.category],
+        variesBy: colors.size > 1 ? "https://schema.org/color" : "https://schema.org/size",
+        brand: { "@type": "Brand", name: SITE_NAME },
+        url,
+        hasVariant: family.map((item) => ({ "@id": absoluteUrl(`/new/${item.id}`) })),
+      },
+    ],
   };
 }
 
@@ -150,17 +270,26 @@ export function faqJsonLd() {
     "@type": "FAQPage",
     mainEntity: FAQ_ITEMS.map((item) => ({
       "@type": "Question",
-      name: item.q.en,
+      name: `${item.q.kr} ${item.q.en}`,
       acceptedAnswer: {
         "@type": "Answer",
-        text: item.a.en,
+        text: `${item.a.kr} ${item.a.en}`,
       },
     })),
   };
 }
 
+export const HOME_TITLE = `${SITE_NAME} ${SITE_NAME_KR} | 이끼 테라리움·비바리움 구조물`;
 export const HOME_DESCRIPTION = SITE_DESCRIPTION;
-export const ABOUT_DESCRIPTION = `${ABOUT.en[0][0]} ${ABOUT.en[0][1]}`;
-export const NEW_DESCRIPTION = `TAEGYE products: ${NEW_PRODUCTS.map((product) => product.name).join(", ")}.`;
-export const CONTACT_DESCRIPTION = `Contact ${SITE_NAME} at ${CONTACT_EMAIL}.`;
-export const FAQ_DESCRIPTION = FAQ_ITEMS.map((item) => item.q.en).join(" ");
+export const ABOUT_TITLE = `About 소개 | ${SITE_NAME} ${SITE_NAME_KR}`;
+export const ABOUT_DESCRIPTION = `${ABOUT.kr[0][0]} ${ABOUT.kr[0][1]} ${ABOUT.en[0][0]} ${ABOUT.en[0][1]}`;
+export const NEW_TITLE = `제품 | 이끼 테라리움·비바리움 | ${SITE_NAME} ${SITE_NAME_KR}`;
+export const NEW_DESCRIPTION =
+  "TAEGYE 태계 제품. Wall 212 이끼 테라리움, Oneport 141 식물 포트, Starship 157 열대식물 재배 구조, Cascade 600 비바리움, Drain Tower 배수 구조물.";
+export const CONTACT_TITLE = `Contact 문의 | ${SITE_NAME} ${SITE_NAME_KR}`;
+export const CONTACT_DESCRIPTION = `TAEGYE 태계 문의 ${CONTACT_EMAIL}. Contact TAEGYE about moss terrarium and vivarium structures.`;
+export const FAQ_TITLE = `FAQ 자주 묻는 질문 | ${SITE_NAME} ${SITE_NAME_KR}`;
+export const FAQ_DESCRIPTION = `TAEGYE 태계 자주 묻는 질문. ${FAQ_ITEMS.map((item) => item.q.kr).join(" ")}`;
+export const NOT_FOUND_TITLE = `페이지를 찾을 수 없습니다 | ${SITE_NAME} ${SITE_NAME_KR}`;
+export const NOT_FOUND_DESCRIPTION =
+  "요청하신 TAEGYE 태계 페이지를 찾을 수 없습니다. The page you requested was not found.";

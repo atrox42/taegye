@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import { ABOUT } from "@/lib/site";
 import { WhiteSurfaceFill } from "@/components/white-surface-fill";
 import { forceWhiteStyle } from "@/lib/force-white";
-import { ABOUT_DESCRIPTION, pageMetadata } from "@/lib/seo";
+import { ABOUT_DESCRIPTION, ABOUT_TITLE, pageMetadata } from "@/lib/seo";
+
+export const dynamic = "force-static";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About",
+  title: ABOUT_TITLE,
   description: ABOUT_DESCRIPTION,
   path: "/about",
 });

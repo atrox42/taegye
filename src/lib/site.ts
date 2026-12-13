@@ -6,7 +6,7 @@ export const SITE_HANDLE = "taegye";
 export const SITE_URL = "https://taegye.co.kr";
 
 export const SITE_DESCRIPTION =
-  "TAEGYE — modular moss terrarium. A quiet landscape, assembled by hand.";
+  "TAEGYE 태계 — 이끼 테라리움·비바리움 구조물. Modular moss terrarium and vivarium structures, designed and made in Korea.";
 
 /** Naver Smart Store home. Product pages use productStoreUrl when a listing exists. */
 export const STORE_URL = "https://smartstore.naver.com/taegye";

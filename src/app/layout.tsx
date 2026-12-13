@@ -11,6 +11,7 @@ import {
 } from "@/lib/force-white";
 import { JsonLd } from "@/components/json-ld";
 import { organizationJsonLd } from "@/lib/seo";
+import { HOME_TITLE } from "@/lib/seo";
 import { HOME_PROMO, SITE_DESCRIPTION, SITE_NAME, SITE_NAME_KR, SITE_URL } from "@/lib/site";
 
 import "./globals.css";
@@ -38,10 +39,22 @@ const naverSiteVerification = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION?.t
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} (${SITE_NAME_KR})`,
+    default: HOME_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  openGraph: {
+    locale: "ko_KR",
+    siteName: `${SITE_NAME} ${SITE_NAME_KR}`,
+    title: HOME_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: SITE_DESCRIPTION,
+  },
   alternates: {
     types: {
       "application/rss+xml": `${SITE_URL}/rss.xml`,
@@ -83,7 +96,7 @@ const rootPaint = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="ko"
       data-intro="done"
       suppressHydrationWarning
       className={`light ${geistSans.variable} ${notoSansKr.variable} ${robotoCondensed.variable} h-full antialiased`}
