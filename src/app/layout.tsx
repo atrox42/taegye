@@ -33,9 +33,6 @@ const robotoCondensed = Roboto_Condensed({
   weight: ["400"],
 });
 
-const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || "";
-const naverSiteVerification = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION?.trim() || "";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -60,16 +57,12 @@ export const metadata: Metadata = {
       "application/rss+xml": `${SITE_URL}/rss.xml`,
     },
   },
-  ...(googleSiteVerification || naverSiteVerification
-    ? {
-        verification: {
-          ...(googleSiteVerification ? { google: googleSiteVerification } : {}),
-          ...(naverSiteVerification
-            ? { other: { "naver-site-verification": naverSiteVerification } }
-            : {}),
-        },
-      }
-    : {}),
+  verification: {
+    google: "iVEqu_042wVkTkw6OdGb6KEKR-l5nly43k6gOSbfJeg",
+    other: {
+      "naver-site-verification": "5ff24b557c877ac5c4abaf4dd13e5123edc94b4b",
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
