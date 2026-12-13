@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import { ContactEmail } from "@/components/contact-email";
 import { WhiteSurfaceFill } from "@/components/white-surface-fill";
 import { forceWhiteStyle } from "@/lib/force-white";
-import { CONTACT_DESCRIPTION, pageMetadata } from "@/lib/seo";
+import { CONTACT_DESCRIPTION, CONTACT_TITLE, pageMetadata } from "@/lib/seo";
+
+export const dynamic = "force-static";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact",
+  title: CONTACT_TITLE,
   description: CONTACT_DESCRIPTION,
   path: "/contact",
 });

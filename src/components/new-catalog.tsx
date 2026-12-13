@@ -230,7 +230,14 @@ export function NewCatalog({ query = {} }: { query?: CatalogQuery }) {
               entry.type === "texture" ? (
                 <li key="grid-texture" className="new-grid-item new-grid-item-texture">
                   {/* eslint-disable-next-line @next/next/no-img-element -- full-bleed raster tile */}
-                  <img src={entry.src} alt="" aria-hidden className="new-grid-texture-media" />
+                  <img
+                    src={entry.src}
+                    alt=""
+                    aria-hidden
+                    className="new-grid-texture-media"
+                    width={800}
+                    height={800}
+                  />
                 </li>
               ) : entry.type === "filler" ? (
                 <li key={`grid-filler-${index}`} className="new-grid-item new-grid-item-filler" aria-hidden>

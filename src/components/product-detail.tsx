@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { PdpBuyBar } from "@/components/pdp-buy-bar";
+import { PdpDetailVideo } from "@/components/pdp-detail-video";
 import { PdpColumnBalance } from "@/components/pdp-column-balance";
 import { PdpGallery } from "@/components/pdp-gallery";
 import { PdpAccordion } from "@/components/pdp-spec-section";
@@ -277,19 +278,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
               loading="lazy"
               decoding="async"
             />
-            <video
-              className="pdp-detail-video"
-              muted
-              autoPlay
-              loop
-              playsInline
-              preload="metadata"
-              poster="/videos/wall212-guide-poster.jpg"
-              width={1080}
-              height={600}
-            >
-              <source src="/videos/wall212-guide.mp4" type="video/mp4" />
-            </video>
+            <PdpDetailVideo />
           </div>
         </section>
       ) : null}

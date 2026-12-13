@@ -136,6 +136,7 @@ export function HomeHero({ scales }: { scales: HeroScaleTriple }) {
               disablePictureInPicture
               preload="auto"
               poster={clip.poster}
+              fetchPriority={index === 0 ? "high" : "auto"}
             >
               <source src={clip.src} type="video/mp4" />
             </video>

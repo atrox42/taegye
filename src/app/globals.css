@@ -167,6 +167,9 @@ body,
     @apply font-sans;
     color-scheme: only light;
     background-color: transparent;
+    /* Keep Latin metrics stable when the document language is Korean. */
+    word-break: normal;
+    overflow-wrap: normal;
   }
   body {
     @apply text-neutral-900 antialiased;
@@ -4707,5 +4710,22 @@ html.has-pdp-buybar .site-column {
   .pdp-store-arrow {
     transition: none;
   }
+}
+
+/* Screen-reader heading. Absolute so it cannot shift the page, even when a
+   parent rule sets position: relative on direct children. */
+h1.sr-only {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }
 

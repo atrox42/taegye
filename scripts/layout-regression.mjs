@@ -881,7 +881,9 @@ async function runBrowser() {
       assert.equal(name, "Starship 157");
       assert.equal(color, "ODD(Indigo Purple)");
       const title = await page.title();
-      assert.match(title, /Starship 157, ODD\(Indigo Purple\)/);
+      assert.match(title, /Starship 157/);
+      assert.match(title, /ODD\(Indigo Purple\)/);
+      assert.match(title, /TAEGYE 태계/);
       const note = await page.$eval(".pdp-note", (node) => (node.textContent || "").trim());
       assert.ok(note.startsWith("Starship은"), `one-port note ${note.slice(0, 24)}`);
       const specs = await page.$$eval("[data-pdp-spec]", (nodes) =>
@@ -1490,7 +1492,9 @@ async function runBrowser() {
         const expectedStore = storeByPrefix.find(([prefix]) => id.startsWith(prefix))?.[1];
         assert.equal(report.store, expectedStore, `${id} store`);
         assert.equal(report.img, img, `${id} image`);
-        assert.ok(report.title.startsWith(name), `${id} title ${report.title}`);
+        assert.ok(report.title.includes(family), `${id} title ${report.title}`);
+        assert.ok(report.title.includes(colorName), `${id} title ${report.title}`);
+        assert.match(report.title, /TAEGYE 태계/, `${id} title ${report.title}`);
         if (id.startsWith("drain-tower")) {
           assert.equal(report.guide, "/products/drain-tower-guide.png", `${id} guide`);
           assert.equal(report.guideW, 950, `${id} guide natural width`);
@@ -3156,12 +3160,7 @@ async function runBrowser() {
         waitUntil: "load",
         timeout: 60000,
       });
-      await page.waitForSelector(".site-splash-copy");
-      await page.waitForFunction(
-        () => document.querySelector(".site-splash-line.is-painted"),
-        { timeout: 15000 },
-      );
-      await new Promise((resolve) => setTimeout(resolve, 200));
+      await page.waitForSelector(".site-splash");
       try {
         return await fn(page);
       } finally {
@@ -3174,46 +3173,16 @@ async function runBrowser() {
       ["mobile 360", MOBILE_360],
     ]) {
       await withSplash(browser, vp, async (page) => {
-        const report = await page.evaluate(() => {
-          const copy = document.querySelector(".site-splash-copy");
-          const s = copy ? getComputedStyle(copy) : null;
-          const canvas = document.querySelector(".site-splash-type");
-          let ink = null;
-          if (canvas instanceof HTMLCanvasElement && canvas.width > 2) {
-            const ctx = canvas.getContext("2d");
-            const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            let best = null;
-            let dark = 999;
-            for (let i = 0; i < data.length; i += 4) {
-              if (data[i + 3] < 200) continue;
-              const v = data[i] + data[i + 1] + data[i + 2];
-              if (v < dark) {
-                dark = v;
-                best = [data[i], data[i + 1], data[i + 2], data[i + 3]];
-              }
-            }
-            ink = best;
-          }
-          return {
-            text: (copy?.textContent || "").replace(/\s+/g, " ").trim(),
-            fontSize: s?.fontSize || "",
-            letterSpacing: s?.letterSpacing || "",
-            splashDisplay: getComputedStyle(document.querySelector(".site-splash")).display,
-            painted: document.querySelectorAll(".site-splash-line.is-painted").length,
-            ink,
-          };
-        });
-        assert.match(report.text, /ALL/);
-        assert.match(report.text, /TAEGYE-RIUM/);
+        const report = await page.evaluate(() => ({
+          html: document.documentElement.innerHTML,
+          splashDisplay: getComputedStyle(document.querySelector(".site-splash")).display,
+          copy: document.querySelector(".site-splash-copy"),
+        }));
+        assert.equal(report.html.includes("TAEGYE-RIUM"), false, `${name} still renders TAEGYE-RIUM`);
+        assert.equal(report.html.includes("ALL TAEGYE"), false, `${name} still renders ALL TAEGYE`);
+        assert.equal(report.copy, null, `${name} splash copy should be gone`);
         assert.equal(report.splashDisplay, "flex");
-        assert.equal(report.painted, 2);
-        const fs = parseFloat(report.fontSize);
-        const ls = parseFloat(report.letterSpacing);
-        assert.ok(Math.abs(fs - 18.4) < 0.05, `${name} font-size ${report.fontSize}`);
-        assert.ok(Math.abs(ls - 1.1776) < 0.05, `${name} letter-spacing ${report.letterSpacing}`);
-        assert.ok(report.ink, `${name}: no black canvas pixels`);
-        assert.ok(report.ink[0] <= 8 && report.ink[1] <= 8 && report.ink[2] <= 8, `${name}: not black ${report.ink}`);
-        console.log(`ok  splash ${name}: ${report.fontSize} / ${report.letterSpacing}, canvas black`);
+        console.log(`ok  splash ${name}: overlay only, no TAEGYE-RIUM`);
       });
     }
   } finally {
