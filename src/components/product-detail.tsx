@@ -42,6 +42,14 @@ const STARSHIP_DETAIL: Record<string, { src: string; alt: string }> = {
   "one-port-white": { src: "/products/starship157-detail-white.png", alt: "Starship 157 White 상세 이미지" },
 };
 
+/** Color-matched Oneport 141 detail sheets. */
+const ONEPORT_DETAIL: Record<string, { src: string; alt: string }> = {
+  "mini-port-hollow": { src: "/products/oneport141-detail-hallow.png", alt: "Oneport 141 HOLLOW 상세 이미지" },
+  "mini-port-purple": { src: "/products/oneport141-detail-odd.png", alt: "Oneport 141 ODD 상세 이미지" },
+  "mini-port-black": { src: "/products/oneport141-detail-void.png", alt: "Oneport 141 VOID 상세 이미지" },
+  "mini-port-white": { src: "/products/oneport141-detail-mist.png", alt: "Oneport 141 MIST 상세 이미지" },
+};
+
 /** Color-matched Wall 212 detail sheets. Hero body color verified against each file. */
 const WALL212_DETAIL: Record<string, { src: string; alt: string }> = {
   black: { src: "/products/wall212-detail-black.png", alt: "Wall 212 Black 상세 이미지" },
@@ -290,6 +298,19 @@ export function ProductDetail({ product }: ProductDetailProps) {
             alt={STARSHIP_DETAIL[product.id].alt}
             width={1696}
             height={17824}
+            loading="lazy"
+            decoding="async"
+          />
+        </section>
+      ) : null}
+      {ONEPORT_DETAIL[product.id] ? (
+        <section className="pdp-detail-sheet">
+          {/* eslint-disable-next-line @next/next/no-img-element -- long color detail sheet stays the committed raster */}
+          <img
+            src={ONEPORT_DETAIL[product.id].src}
+            alt={ONEPORT_DETAIL[product.id].alt}
+            width={1696}
+            height={24426}
             loading="lazy"
             decoding="async"
           />
