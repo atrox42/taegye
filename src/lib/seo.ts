@@ -133,11 +133,14 @@ export function pageMetadata({
   canonical?: boolean;
 }): Metadata {
   const url = absoluteUrl(path);
-  const ogImage = absoluteUrl(image ?? "/logo-taegye.png");
+  const usingDefaultShare = image == null;
+  const ogImage = absoluteUrl(image ?? "/og-subpage.jpg");
+  const resolvedWidth = imageWidth ?? (usingDefaultShare ? 1200 : undefined);
+  const resolvedHeight = imageHeight ?? (usingDefaultShare ? 630 : undefined);
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
   const imageEntry =
-    imageWidth && imageHeight
-      ? [{ url: ogImage, width: imageWidth, height: imageHeight }]
+    resolvedWidth && resolvedHeight
+      ? [{ url: ogImage, width: resolvedWidth, height: resolvedHeight }]
       : [{ url: ogImage }];
   return {
     title: { absolute: fullTitle },
@@ -284,8 +287,7 @@ export const HOME_DESCRIPTION = SITE_DESCRIPTION;
 export const ABOUT_TITLE = `About 소개 | ${SITE_NAME} ${SITE_NAME_KR}`;
 export const ABOUT_DESCRIPTION = `${ABOUT.kr[0][0]} ${ABOUT.kr[0][1]} ${ABOUT.en[0][0]} ${ABOUT.en[0][1]}`;
 export const NEW_TITLE = `${SITE_NAME} ${SITE_NAME_KR} | 오브제 | 이끼 테라리움·비바리움`;
-export const NEW_DESCRIPTION =
-  "TAEGYE 태계 제품. Wall 212 이끼 테라리움, Oneport 141 식물 포트, Starship 157 열대식물 재배 구조, Cascade 600 비바리움, Drain Tower 배수 구조물.";
+export const NEW_DESCRIPTION = "TAEGYE 태계 이끼 테라리움·비바리움 오브제";
 export const CONTACT_TITLE = `Contact 문의 | ${SITE_NAME} ${SITE_NAME_KR}`;
 export const CONTACT_DESCRIPTION = `TAEGYE 태계 문의 ${CONTACT_EMAIL}. Contact TAEGYE about moss terrarium and vivarium structures.`;
 export const FAQ_TITLE = `FAQ 자주 묻는 질문 | ${SITE_NAME} ${SITE_NAME_KR}`;

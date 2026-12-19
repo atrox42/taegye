@@ -11,7 +11,6 @@ import {
   type ReactNode,
 } from "react";
 
-import { NEW_PRODUCTS } from "@/lib/site";
 import { paintOpaqueWhite } from "@/lib/canvas-white";
 
 const COVER_MS = 350;
@@ -284,17 +283,6 @@ export function GridDissolveProvider({ children }: { children: ReactNode }) {
     },
     [reset, router],
   );
-
-  useEffect(() => {
-    for (const product of NEW_PRODUCTS) {
-      if (product.listedOnly) continue;
-      try {
-        router.prefetch(`/new/${product.id}`);
-      } catch {
-        /* ignore */
-      }
-    }
-  }, [router]);
 
   useEffect(() => {
     if (busy.current && dest.current && pathname === dest.current) return;

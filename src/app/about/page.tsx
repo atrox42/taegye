@@ -11,6 +11,9 @@ export const metadata: Metadata = pageMetadata({
   title: ABOUT_TITLE,
   description: ABOUT_DESCRIPTION,
   path: "/about",
+  image: "/og-subpage.jpg",
+  imageWidth: 1200,
+  imageHeight: 630,
 });
 
 function AboutParagraph({

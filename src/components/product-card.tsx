@@ -51,6 +51,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             alt={product.emptyAlt}
             fill
             priority={priority}
+            sizes="(max-width: 767px) 46vw, 24vw"
           />
         </div>
         {product.mossSrc ? (
@@ -61,6 +62,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
               alt={product.mossAlt ?? product.emptyAlt}
               fill
               priority={priority}
+              sizes="(max-width: 767px) 46vw, 24vw"
             />
           </div>
         ) : null}

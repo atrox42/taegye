@@ -9,6 +9,9 @@ export const metadata: Metadata = pageMetadata({
   title: NEW_TITLE,
   description: NEW_DESCRIPTION,
   path: "/new",
+  image: "/og-subpage.jpg",
+  imageWidth: 1200,
+  imageHeight: 630,
 });
 
 export default async function NewPage({

@@ -77,7 +77,14 @@ function ProductHero({
       <WhiteSurfaceFill />
       <div className="pdp-stage relative aspect-square overflow-hidden" data-pdp-photo="true">
         <WhiteSurfaceFill />
-        <ProductPhoto src={src} mobileSrc={mobileSrc} alt={alt} fill priority={priority} />
+        <ProductPhoto
+          src={src}
+          mobileSrc={mobileSrc}
+          alt={alt}
+          fill
+          priority={priority}
+          sizes="(max-width: 767px) 100vw, 46vw"
+        />
       </div>
     </div>
   );

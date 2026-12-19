@@ -13,6 +13,9 @@ export const metadata: Metadata = pageMetadata({
   title: FAQ_TITLE,
   description: FAQ_DESCRIPTION,
   path: "/faq",
+  image: "/og-subpage.jpg",
+  imageWidth: 1200,
+  imageHeight: 630,
 });
 
 export default function FaqPage() {
