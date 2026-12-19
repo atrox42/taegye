@@ -77,7 +77,13 @@ export function PdpRelated({ product }: { product: NewProduct }) {
         {items.map((item) => (
           <Link key={item.id} href={`/new/${item.id}`} className="pdp-related-card">
             <span className="pdp-related-plate">
-              <ProductPhoto src={item.emptySrc} mobileSrc={item.emptySrcMobile} alt={item.emptyAlt} fill />
+              <ProductPhoto
+                src={item.emptySrc}
+                mobileSrc={item.emptySrcMobile}
+                alt={item.emptyAlt}
+                fill
+                sizes="(max-width: 767px) 46vw, 18vw"
+              />
             </span>
             <span className="pdp-related-copy">
               <span className="site-type pdp-related-name" style={forceInkStyle}>

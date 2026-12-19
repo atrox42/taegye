@@ -2627,7 +2627,7 @@ async function runBrowser() {
       assert.equal(report.hitCanvas, false, `canvas at product center: ${report.hit}`);
       assert.equal(report.bands.length, 0, `white-band canvases: ${JSON.stringify(report.bands)}`);
       assert.ok(
-        /wall212-mist\.png/.test(report.src),
+        /wall212-mist\.(png|webp|avif)/.test(report.src),
         `mobile PDP should serve the MIST raster, got ${report.src}`,
       );
       const logo = await page.$eval(".site-float-logo", (node) => getComputedStyle(node).display);
@@ -2710,7 +2710,7 @@ async function runBrowser() {
 
     await withPage(browser, DESKTOP, "/new/white", async (page) => {
       const src = await page.$eval(".pdp-reveal img, .pdp-hero-empty img", (img) => img.currentSrc);
-      assert.ok(/wall212-mist\.png/.test(src), `desktop should serve the MIST raster, got ${src}`);
+      assert.ok(/wall212-mist\.(png|webp|avif)/.test(src), `desktop should serve the MIST raster, got ${src}`);
       assert.ok(!/mobile/.test(src), `desktop must not use mobile raster, got ${src}`);
       const logo = await page.$eval(".site-float-logo", (node) => getComputedStyle(node).display);
       assert.equal(logo, "none");
