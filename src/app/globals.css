@@ -1901,6 +1901,8 @@ button {
 
 .site-footer-copy-line:has(.site-footer-copy-details) {
   white-space: normal;
+  /* .site-type uses line-height: 1; open the expanded legal wrap only. */
+  line-height: 1.6;
 }
 
 .site-footer-copy-plus {
@@ -1930,6 +1932,7 @@ button {
   -webkit-background-clip: border-box !important;
   background-clip: border-box !important;
   letter-spacing: var(--tracking-copy);
+  line-height: 1.6;
 }
 
 .site-footer-nav {
