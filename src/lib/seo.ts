@@ -283,7 +283,7 @@ export const HOME_TITLE = `${SITE_NAME} ${SITE_NAME_KR} | 이끼 테라리움·�
 export const HOME_DESCRIPTION = SITE_DESCRIPTION;
 export const ABOUT_TITLE = `About 소개 | ${SITE_NAME} ${SITE_NAME_KR}`;
 export const ABOUT_DESCRIPTION = `${ABOUT.kr[0][0]} ${ABOUT.kr[0][1]} ${ABOUT.en[0][0]} ${ABOUT.en[0][1]}`;
-export const NEW_TITLE = `${SITE_NAME} ${SITE_NAME_KR} | 제품 | 이끼 테라리움·비바리움`;
+export const NEW_TITLE = `${SITE_NAME} ${SITE_NAME_KR} | 오브제 | 이끼 테라리움·비바리움`;
 export const NEW_DESCRIPTION =
   "TAEGYE 태계 제품. Wall 212 이끼 테라리움, Oneport 141 식물 포트, Starship 157 열대식물 재배 구조, Cascade 600 비바리움, Drain Tower 배수 구조물.";
 export const CONTACT_TITLE = `Contact 문의 | ${SITE_NAME} ${SITE_NAME_KR}`;
