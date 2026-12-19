@@ -11,6 +11,9 @@ export const metadata: Metadata = pageMetadata({
   title: CONTACT_TITLE,
   description: CONTACT_DESCRIPTION,
   path: "/contact",
+  image: "/og-subpage.jpg",
+  imageWidth: 1200,
+  imageHeight: 630,
 });
 
 export default function ContactPage() {

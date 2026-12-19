@@ -162,14 +162,26 @@ export function HomePromo() {
             <CanvasX color="#999999" />
           </button>
           <a href={HOME_PROMO.href} className="site-promo-product" onClick={() => hide(false)}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- transparent product PNG must stay raster */}
-            <img
-              src={HOME_PROMO.productSrc}
-              alt={HOME_PROMO.productName}
-              className="site-promo-photo"
-              width={1024}
-              height={1024}
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcSet="/products/wall212-hollow-planted.avif"
+                sizes="(max-width: 767px) 59vw, 212px"
+              />
+              <source
+                type="image/webp"
+                srcSet="/products/wall212-hollow-planted.webp"
+                sizes="(max-width: 767px) 59vw, 212px"
+              />
+              {/* Native img keeps the PNG fallback path for Force Dark and layout checks. */}
+              <img
+                src={HOME_PROMO.productSrc}
+                alt={HOME_PROMO.productName}
+                className="site-promo-photo"
+                width={1024}
+                height={1024}
+              />
+            </picture>
             <CanvasText
               id={titleId}
               text={HOME_PROMO.productName}

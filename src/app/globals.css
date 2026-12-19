@@ -1603,7 +1603,10 @@ button {
 .new-grid-lines {
   display: none;
   position: absolute;
-  inset: auto;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
   z-index: 5;
   pointer-events: none;
   margin: 0;
@@ -3620,12 +3623,18 @@ html:not([data-promo="on"]) .site-promo-dim-bitmap {
   color: inherit;
 }
 
-.site-promo-photo {
+.site-promo-product picture {
   display: block;
   width: 59%; /* visible planted product ~160px at 412 */
+  margin: 0 0 12px;
+}
+
+.site-promo-photo {
+  display: block;
+  width: 100%;
   height: auto;
   aspect-ratio: 1;
-  margin: 0 0 12px;
+  margin: 0;
   object-fit: contain;
   background: transparent !important;
   forced-color-adjust: none;
@@ -3734,7 +3743,7 @@ html:not([data-promo="on"]) .site-promo-dim-bitmap {
     padding: 72px 12px 28px;
   }
 
-  .site-promo-photo {
+  .site-promo-product picture {
     width: 59%;
   }
 }

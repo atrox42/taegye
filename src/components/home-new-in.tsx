@@ -73,6 +73,7 @@ export function HomeNewIn() {
                   alt={item.product.mossAlt ?? item.product.emptyAlt}
                   width={1024}
                   height={1024}
+                  sizes="(max-width: 767px) 92vw, 138px"
                 />
                 {index > 0 ? (
                   <button
