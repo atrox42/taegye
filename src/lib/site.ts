@@ -708,24 +708,73 @@ export function productsInFamily(product: NewProduct) {
 
 export const FAQ_ITEMS = [
   {
-    q: { en: "Where can I purchase TAEGYE?", kr: "태계는 어디에서 구매할 수 있나요?" },
+    q: {
+      en: "Where can I purchase TAEGYE products?",
+      kr: "태계 제품은 어디에서 구매할 수 있나요?",
+    },
     a: {
-      en: "All pieces are available on our Store.",
-      kr: "모든 제품은 네이버 스마트스토어에서 구매할 수 있습니다.",
+      en: "All products are available on the Naver Smart Store (smartstore.naver.com/taegye). The official website does not take separate orders.",
+      kr: "모든 제품은 네이버 스마트스토어(smartstore.naver.com/taegye)에서 구매하실 수 있습니다. 공식 웹사이트에서는 별도 주문을 받지 않습니다.",
     },
   },
   {
-    q: { en: "How should a terrarium be kept?", kr: "테라리움은 어떻게 관리하나요?" },
+    q: {
+      en: "What are the shipping fee and dispatch schedule?",
+      kr: "배송비와 발송 일정은 어떻게 되나요?",
+    },
     a: {
-      en: "Keep it in indirect light. Water sparingly. Let the moss set its own pace.",
-      kr: "직사광선을 피한 자리에 두고, 물은 적게 주세요. 이끼의 속도를 따릅니다.",
+      en: "The base shipping fee is KRW 3,000, and orders of KRW 50,000 or more ship free. Jeju adds KRW 3,000, and remote areas other than Jeju add KRW 5,000. Orders ship within 3 days after payment is confirmed.",
+      kr: "기본 배송비는 3,000원이며, 50,000원 이상 구매 시 무료배송입니다. 제주 지역은 3,000원, 제주 외 도서산간 지역은 5,000원의 추가 배송비가 발생합니다. 결제 확인 후 3일 이내에 발송됩니다.",
     },
   },
   {
-    q: { en: "Do you ship?", kr: "배송이 가능한가요?" },
+    q: {
+      en: "How do I cancel an order or request a return or exchange?",
+      kr: "주문 취소나 교환·반품은 어떻게 진행하나요?",
+    },
     a: {
-      en: "Shipping details are listed at checkout on the Store.",
-      kr: "배송 안내는 스마트스토어 결제 페이지에서 확인할 수 있습니다.",
+      en: "Cancel an order or change the shipping address before dispatch, and request a return or exchange after delivery, from your Naver Smart Store order history. Return and exchange details follow the notes on each product page.",
+      kr: "발송 전 주문 취소 및 배송지 변경, 수령 후 교환·반품 신청은 모두 네이버 스마트스토어 주문 내역에서 접수하실 수 있습니다. 상세 반품·교환 기준은 각 상품 페이지의 안내를 따릅니다.",
+    },
+  },
+  {
+    q: {
+      en: "What is included, and what are the dimensions?",
+      kr: "제품 구성과 크기가 궁금합니다.",
+    },
+    a: {
+      en: "Every object is sold as the structure itself. Check each product page for whether moss, plants, or substrate are included. Wall 212 / Oneport 141: W 110 × D 110 × H 175 mm. Starship 157: W 105 × D 85 × H 147 mm. Cascade 600: W 120 × D 150 × H 187 mm. Drain Tower 80 / 40 / 20: W 55 × D 55 × H 80 / 45 / 25 mm.",
+      kr: "모든 오브제는 본품 구조물 기준으로 제공되며, 이끼·식물·배양토 포함 여부는 각 상품 상세페이지를 확인해 주세요. Wall 212 / Oneport 141: W 110 × D 110 × H 175 mm. Starship 157: W 105 × D 85 × H 147 mm. Cascade 600: W 120 × D 150 × H 187 mm. Drain Tower 80 / 40 / 20: W 55 × D 55 × H 80 / 45 / 25 mm.",
+    },
+  },
+  {
+    q: {
+      en: "How should I care for a terrarium or vivarium?",
+      kr: "테라리움과 비바리움은 어떻게 관리하나요?",
+    },
+    a: {
+      en: "Keep it in a bright indoor spot away from direct sunlight, and water only as needed so it does not stay too wet.",
+      kr: "직사광선을 피한 밝은 실내에 두고, 과습하지 않도록 물을 적당량만 주세요.",
+    },
+  },
+  {
+    q: {
+      en: "How should I care for Cascade?",
+      kr: "Cascade 제품은 어떻게 관리하나요?",
+    },
+    a: {
+      en: "20–26°C is the most stable range. Avoid sudden temperature changes and cold drafts. Turn the power off before cleaning, and do not use abrasive tools. If water flow weakens, check whether the filter sponge or water path is blocked.",
+      kr: "20~26°C 환경이 가장 안정적이며 급격한 온도 변화와 찬바람은 피해 주세요. 세척 시 전원을 먼저 끄고 거친 도구는 사용하지 마세요. 물 흐름이 약해지면 여과 스펀지와 물길이 막혔는지 확인해 주세요.",
+    },
+  },
+  {
+    q: {
+      en: "Where can I contact you for A/S or other questions?",
+      kr: "제품 A/S나 기타 문의는 어디로 연락하면 되나요?",
+    },
+    a: {
+      en: "Call 010-9156-9139 or email taegye_@naver.com. Order and shipping questions can also be sent through Naver Smart Store inquiries.",
+      kr: "전화 010-9156-9139 또는 이메일 taegye_@naver.com으로 문의해 주세요. 주문·배송 관련 문의는 네이버 스마트스토어 문의로도 남기실 수 있습니다.",
     },
   },
 ] as const;
