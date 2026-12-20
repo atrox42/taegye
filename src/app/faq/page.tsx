@@ -26,17 +26,21 @@ export default function FaqPage() {
       <h1 className="text-page-title site-type">FAQ</h1>
       <div className="faq-body text-page-body">
         {FAQ_ITEMS.map((item) => (
-          <section key={item.q.en} className="faq-item">
-            <h2 lang="en" className="site-type site-type-copy">{item.q.en}</h2>
-            <p lang="en" className="site-type site-type-copy">
-              <StoreMention text={item.a.en} />
-            </p>
-            <h2 lang="ko" className="site-type site-type-copy">
+          <section key={item.q.kr} className="faq-item">
+            <h2 lang="ko" className="faq-q">
               {item.q.kr}
             </h2>
-            <p lang="ko" className="site-type site-type-copy">
+            <p lang="ko" className="faq-a">
               {item.a.kr}
             </p>
+            <div className="faq-en">
+              <p lang="en" className="faq-q-en">
+                {item.q.en}
+              </p>
+              <p lang="en" className="faq-a-en">
+                <StoreMention text={item.a.en} />
+              </p>
+            </div>
           </section>
         ))}
       </div>
