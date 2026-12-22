@@ -576,11 +576,20 @@ button {
 
 .faq-q,
 .faq-a,
+.faq-en,
+.faq-q-en,
+.faq-a-en {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.faq-q,
+.faq-a,
 .faq-q-en,
 .faq-a-en {
   margin: 0;
   max-width: 100%;
-  overflow-wrap: break-word;
 }
 
 .faq-q {
@@ -588,7 +597,6 @@ button {
   font-weight: 500;
   letter-spacing: var(--tracking-copy-kr);
   line-height: 1.45;
-  word-break: keep-all;
   color: #111111 !important;
   -webkit-text-fill-color: transparent !important;
   background-image: var(--ink-111-image) !important;
@@ -604,7 +612,6 @@ button {
   font-weight: 400;
   letter-spacing: var(--tracking-copy-kr);
   line-height: 1.65;
-  word-break: keep-all;
   color: #333333 !important;
   -webkit-text-fill-color: transparent !important;
   background-image: url("/ink-333.jpg") !important;
