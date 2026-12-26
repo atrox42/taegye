@@ -723,8 +723,8 @@ export const FAQ_ITEMS = [
       kr: "배송비와 발송 일정은 어떻게 되나요?",
     },
     a: {
-      en: "The base shipping fee is KRW 3,000, and orders of KRW 50,000 or more ship free. Jeju adds KRW 3,000, and remote areas other than Jeju add KRW 5,000. Orders ship within 3 days after payment is confirmed.",
-      kr: "기본 배송비는 3,000원이며, 50,000원 이상 구매 시 무료배송입니다. 제주 지역은 3,000원, 제주 외 도서산간 지역은 5,000원의 추가 배송비가 발생합니다. 결제 확인 후 3일 이내에 발송됩니다.",
+      en: "The base shipping fee is KRW 4,000, and orders of KRW 100,000 or more ship free. Jeju adds KRW 3,000, and remote areas other than Jeju add KRW 5,000. Orders ship within 3 days after payment is confirmed.",
+      kr: "기본 배송비는 4,000원이며, 100,000원 이상 구매 시 무료배송입니다. 제주 지역은 3,000원, 제주 외 도서산간 지역은 5,000원의 추가 배송비가 발생합니다. 결제 확인 후 3일 이내에 발송됩니다.",
     },
   },
   {
