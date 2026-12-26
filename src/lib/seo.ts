@@ -70,12 +70,12 @@ const SHIPPING_DETAILS = {
   },
   shippingRate: {
     "@type": "MonetaryAmount",
-    value: "3000",
+    value: "4000",
     currency: "KRW",
   },
   freeShippingThreshold: {
     "@type": "MonetaryAmount",
-    value: "50000",
+    value: "100000",
     currency: "KRW",
   },
 } as const;
