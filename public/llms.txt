@@ -1,51 +1,63 @@
-# TAEGYE (태계)
+# TAEGYE 태계
 
-> TAEGYE (태계)는 이끼와 식물이 뿌리내리는 구조를 설계하는 브랜드입니다. Modular moss terrarium, plant port, and vivarium structures, made in Korea.
+> TAEGYE 태계는 이끼와 식물이 자리 잡는 구조물을 만드는 브랜드입니다. 이끼 테라리움, 식물 포트, 비바리움 구조물을 한국에서 설계하고 제작합니다.
 
 https://taegye.co.kr
 
-자연이 자라는 구조. 태계는 식물과 이끼가 뿌리내리고 자랄 수 있는 구조를 만드는 디자인 브랜드입니다. Structures where nature grows.
+태계는 식물과 이끼가 뿌리내리고 자랄 수 있는 구조를 만듭니다. 구매는 네이버 스마트스토어에서만 받으며, 공식 웹사이트에서는 별도 주문을 받지 않습니다.
 
-## Products
+## 제품
 
-- [Wall 212, HOLLOW(Translucent)](https://taegye.co.kr/new/silver): Wall 212, HOLLOW(Translucent) — KRW 106,000 — https://taegye.co.kr/new/silver. 이끼 테라리움. W 110 × D 110 × H 175 mm.
-- [Wall 212, ODD(Indigo Purple)](https://taegye.co.kr/new/purple): Wall 212, ODD(Indigo Purple) — KRW 86,000 — https://taegye.co.kr/new/purple. 이끼 테라리움. W 110 × D 110 × H 175 mm.
-- [Wall 212, VOID(Black)](https://taegye.co.kr/new/black): Wall 212, VOID(Black) — KRW 86,000 — https://taegye.co.kr/new/black. 이끼 테라리움. W 110 × D 110 × H 175 mm.
-- [Wall 212, BUG(Bamboo Green)](https://taegye.co.kr/new/green): Wall 212, BUG(Bamboo Green) — KRW 86,000 — https://taegye.co.kr/new/green. 이끼 테라리움. W 110 × D 110 × H 175 mm.
-- [Wall 212, MIST(White)](https://taegye.co.kr/new/white): Wall 212, MIST(White) — KRW 86,000 — https://taegye.co.kr/new/white. 이끼 테라리움. W 110 × D 110 × H 175 mm.
-- [Oneport 141, HOLLOW(Translucent)](https://taegye.co.kr/new/mini-port-hollow): Oneport 141, HOLLOW(Translucent) — KRW 76,000 — https://taegye.co.kr/new/mini-port-hollow. 식물 포트. W 110 × D 110 × H 175 mm.
-- [Oneport 141, ODD(Indigo Purple)](https://taegye.co.kr/new/mini-port-purple): Oneport 141, ODD(Indigo Purple) — KRW 56,000 — https://taegye.co.kr/new/mini-port-purple. 식물 포트. W 110 × D 110 × H 175 mm.
-- [Oneport 141, VOID(Black)](https://taegye.co.kr/new/mini-port-black): Oneport 141, VOID(Black) — KRW 56,000 — https://taegye.co.kr/new/mini-port-black. 식물 포트. W 110 × D 110 × H 175 mm.
-- [Oneport 141, MIST(White)](https://taegye.co.kr/new/mini-port-white): Oneport 141, MIST(White) — KRW 56,000 — https://taegye.co.kr/new/mini-port-white. 식물 포트. W 110 × D 110 × H 175 mm.
-- [Starship 157, ODD(Indigo Purple)](https://taegye.co.kr/new/one-port-purple): Starship 157, ODD(Indigo Purple) — KRW 36,000 — https://taegye.co.kr/new/one-port-purple. 열대식물 재배 구조. W 105 × D 85 × H 147 mm.
-- [Starship 157, VOID(Black)](https://taegye.co.kr/new/one-port-black): Starship 157, VOID(Black) — KRW 36,000 — https://taegye.co.kr/new/one-port-black. 열대식물 재배 구조. W 105 × D 85 × H 147 mm.
-- [Starship 157, MIST(White)](https://taegye.co.kr/new/one-port-white): Starship 157, MIST(White) — KRW 36,000 — https://taegye.co.kr/new/one-port-white. 열대식물 재배 구조. W 105 × D 85 × H 147 mm.
-- [Cascade 600, HOLLOW(Translucent)](https://taegye.co.kr/new/cascade-silver): Cascade 600, HOLLOW(Translucent) — KRW 236,000 — https://taegye.co.kr/new/cascade-silver. 비바리움. W 120 × D 150 × H 187 mm.
-- [Cascade 600, VOID(Black)](https://taegye.co.kr/new/cascade-black): Cascade 600, VOID(Black) — KRW 197,000 — https://taegye.co.kr/new/cascade-black. 비바리움. W 120 × D 150 × H 187 mm.
-- [Drain Tower 80, VOID(Black)](https://taegye.co.kr/new/drain-tower-80): Drain Tower 80, VOID(Black) — KRW 9,000 — https://taegye.co.kr/new/drain-tower-80. 배수 구조물. W 55 × D 55 × H 80 mm.
-- [Drain Tower 40, VOID(Black)](https://taegye.co.kr/new/drain-tower-40): Drain Tower 40, VOID(Black) — KRW 5,000 — https://taegye.co.kr/new/drain-tower-40. 배수 구조물. W 55 × D 55 × H 45 mm.
-- [Drain Tower 20, VOID(Black)](https://taegye.co.kr/new/drain-tower-20): Drain Tower 20, VOID(Black) — KRW 3,000 — https://taegye.co.kr/new/drain-tower-20. 배수 구조물. W 55 × D 55 × H 25 mm.
+- [월 212, HOLLOW(Translucent)](https://taegye.co.kr/new/silver): 이끼 테라리움. KRW 106,000. W 110 × D 110 × H 175 mm.
+- [월 212, ODD(Indigo Purple)](https://taegye.co.kr/new/purple): 이끼 테라리움. KRW 86,000. W 110 × D 110 × H 175 mm.
+- [월 212, VOID(Black)](https://taegye.co.kr/new/black): 이끼 테라리움. KRW 86,000. W 110 × D 110 × H 175 mm.
+- [월 212, BUG(Bamboo Green)](https://taegye.co.kr/new/green): 이끼 테라리움. KRW 86,000. W 110 × D 110 × H 175 mm.
+- [월 212, MIST(White)](https://taegye.co.kr/new/white): 이끼 테라리움. KRW 86,000. W 110 × D 110 × H 175 mm.
+- [원포트 141, HOLLOW(Translucent)](https://taegye.co.kr/new/mini-port-hollow): 식물 포트. KRW 76,000. W 110 × D 110 × H 175 mm.
+- [원포트 141, ODD(Indigo Purple)](https://taegye.co.kr/new/mini-port-purple): 식물 포트. KRW 56,000. W 110 × D 110 × H 175 mm.
+- [원포트 141, VOID(Black)](https://taegye.co.kr/new/mini-port-black): 식물 포트. KRW 56,000. W 110 × D 110 × H 175 mm.
+- [원포트 141, MIST(White)](https://taegye.co.kr/new/mini-port-white): 식물 포트. KRW 56,000. W 110 × D 110 × H 175 mm.
+- [스타쉽 157, ODD(Indigo Purple)](https://taegye.co.kr/new/one-port-purple): 열대식물 재배 구조. KRW 36,000. W 105 × D 85 × H 147 mm.
+- [스타쉽 157, VOID(Black)](https://taegye.co.kr/new/one-port-black): 열대식물 재배 구조. KRW 36,000. W 105 × D 85 × H 147 mm.
+- [스타쉽 157, MIST(White)](https://taegye.co.kr/new/one-port-white): 열대식물 재배 구조. KRW 36,000. W 105 × D 85 × H 147 mm.
+- [캐스케이드 600, HOLLOW(Translucent)](https://taegye.co.kr/new/cascade-silver): 비바리움. KRW 236,000. W 120 × D 150 × H 187 mm.
+- [캐스케이드 600, VOID(Black)](https://taegye.co.kr/new/cascade-black): 비바리움. KRW 197,000. W 120 × D 150 × H 187 mm.
+- [드레인 타워 80, VOID(Black)](https://taegye.co.kr/new/drain-tower-80): 배수 구조물. KRW 9,000. W 55 × D 55 × H 80 mm.
+- [드레인 타워 40, VOID(Black)](https://taegye.co.kr/new/drain-tower-40): 배수 구조물. KRW 5,000. W 55 × D 55 × H 45 mm.
+- [드레인 타워 20, VOID(Black)](https://taegye.co.kr/new/drain-tower-20): 배수 구조물. KRW 3,000. W 55 × D 55 × H 25 mm.
 
-## Specs
+## 제품 설명
 
-- Wall 212: DIY 이끼 테라리움. 바닥과 수직 벽면을 식재 공간으로 씁니다. W 110 × D 110 × H 175 mm. 배송비 4,000원, 100,000원 이상 무료.
-- Oneport 141: 사각 트레이 위의 테이퍼진 식물 포트. 하나의 식물을 독립적으로 관리합니다. W 110 × D 110 × H 175 mm.
-- Starship 157: 어린 열대식물과 소형 정글식물을 위한 습도 유지 구조. 식물 포트와 유리 커버로 구성됩니다. W 105 × D 85 × H 147 mm.
-- Cascade 600: 물이 흐르는 폭포를 연출하는 DIY 여과 구조물. 비바리움과 습한 환경의 식재에 씁니다. W 120 × D 150 × H 187 mm.
-- Drain Tower: 고인 물을 배출하고 바닥 수분을 관리하는 배수 구조물. 80 / 40 / 20.
-- Shipping: 대한민국 배송비 4,000원. 100,000원 이상 무료.
+- Wall 212: 바닥과 수직 벽면을 식재 공간으로 쓰는 DIY 이끼 테라리움입니다. W 110 × D 110 × H 175 mm.
+- Oneport 141: 사각 트레이 위의 테이퍼진 식물 포트입니다. 하나의 식물을 독립적으로 관리합니다. W 110 × D 110 × H 175 mm.
+- Starship 157: 어린 열대식물과 소형 정글식물을 위한 습도 유지 구조입니다. 식물 포트와 유리 커버로 구성됩니다. W 105 × D 85 × H 147 mm.
+- Cascade 600: 물이 흐르는 폭포를 연출하는 DIY 여과 구조물입니다. 비바리움과 습한 환경의 식재에 씁니다. W 120 × D 150 × H 187 mm. 20~26°C에서 유지하고, 세척 전 전원을 끕니다.
+- Drain Tower: 고인 물을 배출하고 바닥 수분을 관리하는 배수 구조물입니다. 80 / 40 / 20.
 
-## FAQ
+모든 오브제는 본품 구조물 기준으로 제공됩니다. 이끼·식물·배양토 포함 여부는 각 상품 상세페이지를 확인합니다.
 
-- [자주 묻는 질문](https://taegye.co.kr/faq): 구매처, 테라리움 관리, 배송.
+## 배송과 A/S
 
-## Store
+- 기본 배송비 4,000원. 100,000원 이상 구매 시 무료배송.
+- 제주 +3,000원. 제주 외 도서산간 +5,000원.
+- 우체국택배. 결제 확인 후 3일 이내 발송.
+- 반품배송비 편도 4,000원. 최초 배송비가 무료인 경우 8,000원.
+- 교환배송비 8,000원.
+- A/S와 문의: 010-9156-9139, taegye_@naver.com, 네이버 스마트스토어 문의.
 
-- [네이버 스마트스토어](https://smartstore.naver.com/taegye): TAEGYE 태계 공식 스토어.
+## 자주 묻는 질문
 
-## Pages
+- 이끼 테라리움은 어디에서 사나요? 네이버 스마트스토어(https://smartstore.naver.com/taegye)에서만 구매할 수 있습니다.
+- 이끼 테라리움 관리는 어떻게 하나요? 직사광선을 피한 밝은 실내에 두고, 과습하지 않도록 물을 적당량만 줍니다.
+- 테라리움 선물로 살 수 있나요? 제품은 구조물 본품 기준이며, 이끼·식물·배양토 포함 여부는 상품 페이지에서 확인합니다. 주문은 스마트스토어에서 합니다.
+- 비바리움 구조물은 무엇인가요? Cascade 600은 물이 흐르는 폭포를 연출하는 DIY 여과 구조물이고, 비바리움과 습한 환경의 식재에 씁니다.
 
-- [Home](https://taegye.co.kr/): TAEGYE 태계 이끼 테라리움·비바리움 구조물.
-- [제품](https://taegye.co.kr/new): Wall 212, Oneport 141, Starship 157, Cascade 600, Drain Tower.
-- [About](https://taegye.co.kr/about): 자연이 자라는 구조.
-- [Contact](https://taegye.co.kr/contact): taegye_@naver.com
+## 링크
+
+- [홈](https://taegye.co.kr/)
+- [제품](https://taegye.co.kr/new)
+- [자주 묻는 질문](https://taegye.co.kr/faq)
+- [소개](https://taegye.co.kr/about)
+- [문의](https://taegye.co.kr/contact)
+- [네이버 스마트스토어](https://smartstore.naver.com/taegye)
+- [Instagram](https://www.instagram.com/taegye_/)

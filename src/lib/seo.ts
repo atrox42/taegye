@@ -5,6 +5,7 @@ import {
   CONTACT_EMAIL,
   FAQ_ITEMS,
   INSTAGRAM_URL,
+  LEGAL,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_NAME_KR,
@@ -62,6 +63,9 @@ const PRODUCT_GROUP_ID: Record<NewProductCategoryId, string> = {
   "drain-tower": "drain-tower",
 };
 
+const BRAND_NAME = `${SITE_NAME} ${SITE_NAME_KR}`;
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
 const SHIPPING_DETAILS = {
   "@type": "OfferShippingDetails",
   shippingDestination: {
@@ -78,12 +82,43 @@ const SHIPPING_DETAILS = {
     value: "100000",
     currency: "KRW",
   },
+  deliveryTime: {
+    "@type": "ShippingDeliveryTime",
+    handlingTime: {
+      "@type": "QuantitativeValue",
+      minValue: 0,
+      maxValue: 3,
+      unitCode: "DAY",
+    },
+  },
+} as const;
+
+const RETURN_POLICY = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "KR",
+  returnPolicyCategory: "https://schema.org/MerchantReturnUnspecified",
+  returnFees: "https://schema.org/ReturnShippingFees",
+  returnShippingFeesAmount: {
+    "@type": "MonetaryAmount",
+    value: "4000",
+    currency: "KRW",
+  },
+  merchantReturnLink: `${SITE_URL}/faq`,
 } as const;
 
 const SELLER = {
   "@type": "Organization",
-  name: `${SITE_NAME} ${SITE_NAME_KR}`,
+  "@id": ORGANIZATION_ID,
+  name: BRAND_NAME,
 } as const;
+
+function productNameKr(product: NewProduct) {
+  return product.nameKr.trim() || product.name;
+}
+
+function productFamilyNameKr(product: NewProduct) {
+  return productNameKr(product).split(", ")[0] ?? productNameKr(product);
+}
 
 export function productSku(product: NewProduct): string {
   return `TAEGYE-${product.id}`.toUpperCase();
@@ -94,9 +129,8 @@ export function productSeoTitle(product: NewProduct): string {
   return `${productFamilyLabel(product)} ${productColorName(product)} — ${typeKr} | ${SITE_NAME} ${SITE_NAME_KR}`;
 }
 
-/** Unique per color: model, finish, Korean color, dimensions, and price. */
+/** Unique per color. Korean first: model, finish, Korean color, dimensions, and price. */
 export function productSeoDescription(product: NewProduct): string {
-  const model = productFamilyLabel(product);
   const color = productColorName(product);
   const typeKr = PRODUCT_TYPE_KR[product.category];
   const code = color.match(/^(HOLLOW|ODD|VOID|BUG|MIST)/)?.[1] ?? "";
@@ -104,7 +138,7 @@ export function productSeoDescription(product: NewProduct): string {
   const dimensions = productSpecValue(product, "dimensions");
   const price = product.price ?? "";
   const detail = [colorKr, dimensions, price].filter((part) => part.length > 0).join(", ");
-  return `${model} ${color} — ${typeKr}. ${detail}. TAEGYE 태계.`;
+  return `${productNameKr(product)} — ${typeKr}. ${detail}. ${BRAND_NAME}.`;
 }
 
 export function productDescription(product: NewProduct): string {
@@ -181,17 +215,36 @@ export function organizationJsonLd() {
     "@graph": [
       {
         "@type": "Organization",
-        name: SITE_NAME,
-        alternateName: SITE_NAME_KR,
+        "@id": ORGANIZATION_ID,
+        name: BRAND_NAME,
+        alternateName: [SITE_NAME_KR, SITE_NAME],
         url: SITE_URL,
         logo: absoluteUrl("/logo-taegye.png"),
-        sameAs: [INSTAGRAM_URL, STORE_URL],
+        email: CONTACT_EMAIL,
+        telephone: LEGAL.phone,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: LEGAL.address,
+          addressCountry: "KR",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone: LEGAL.phone,
+          email: CONTACT_EMAIL,
+          areaServed: "KR",
+          availableLanguage: ["ko"],
+        },
+        sameAs: [STORE_URL, INSTAGRAM_URL],
       },
       {
         "@type": "WebSite",
-        name: SITE_NAME,
-        alternateName: SITE_NAME_KR,
+        "@id": `${SITE_URL}/#website`,
+        name: BRAND_NAME,
+        alternateName: [SITE_NAME_KR, SITE_NAME],
         url: SITE_URL,
+        inLanguage: "ko-KR",
+        publisher: { "@id": ORGANIZATION_ID },
       },
     ],
   };
@@ -208,6 +261,7 @@ function productOffer(product: NewProduct) {
     url,
     seller: SELLER,
     shippingDetails: SHIPPING_DETAILS,
+    hasMerchantReturnPolicy: RETURN_POLICY,
   };
 }
 
@@ -226,11 +280,12 @@ function productNode(product: NewProduct) {
   return {
     "@type": "Product",
     "@id": url,
-    name: product.name,
+    name: productNameKr(product),
+    alternateName: product.name,
     sku: productSku(product),
     color: productColorName(product),
     description: productSeoDescription(product),
-    brand: { "@type": "Brand", name: SITE_NAME },
+    brand: { "@type": "Brand", name: BRAND_NAME },
     image: absoluteUrl(productImagePath(product)),
     url,
     ...(specs.length ? { additionalProperty: specs } : {}),
@@ -250,16 +305,16 @@ export function productJsonLd(product: NewProduct) {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "홈", item: absoluteUrl("/") },
           { "@type": "ListItem", position: 2, name: "제품", item: absoluteUrl("/new") },
-          { "@type": "ListItem", position: 3, name: product.name, item: url },
+          { "@type": "ListItem", position: 3, name: productNameKr(product), item: url },
         ],
       },
       ...family.map((item) => productNode(item)),
       {
         "@type": "ProductGroup",
-        name: productFamilyLabel(product),
+        name: productFamilyNameKr(product),
         productGroupID: PRODUCT_GROUP_ID[product.category],
         variesBy: colors.size > 1 ? "https://schema.org/color" : "https://schema.org/size",
-        brand: { "@type": "Brand", name: SITE_NAME },
+        brand: { "@type": "Brand", name: BRAND_NAME },
         url,
         hasVariant: family.map((item) => ({ "@id": absoluteUrl(`/new/${item.id}`) })),
       },
@@ -271,12 +326,14 @@ export function faqJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: "ko-KR",
+    url: absoluteUrl("/faq"),
     mainEntity: FAQ_ITEMS.map((item) => ({
       "@type": "Question",
-      name: `${item.q.kr} ${item.q.en}`,
+      name: item.q.kr,
       acceptedAnswer: {
         "@type": "Answer",
-        text: `${item.a.kr} ${item.a.en}`,
+        text: item.a.kr,
       },
     })),
   };
