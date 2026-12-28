@@ -126,6 +126,7 @@ export function HomeHero({ scales }: { scales: HeroScaleTriple }) {
           >
             <video
               className="home-hero-media"
+              aria-label="이끼가 보이는 TAEGYE 구조물"
               width={HERO_CLIP.width}
               height={HERO_CLIP.height}
               autoPlay

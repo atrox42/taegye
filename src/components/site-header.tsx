@@ -80,7 +80,7 @@ export function SiteHeader() {
             <Link href="/" className="site-pdp-logo" aria-label={`${SITE_NAME} home`}>
               <CanvasLogo
                 src="/logo-taegye.png"
-                alt=""
+                alt="TAEGYE 태계"
                 width={53}
                 height={34}
                 align="left"

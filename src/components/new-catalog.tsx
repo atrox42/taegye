@@ -232,7 +232,7 @@ export function NewCatalog({ query = {} }: { query?: CatalogQuery }) {
                   {/* eslint-disable-next-line @next/next/no-img-element -- full-bleed raster tile */}
                   <img
                     src={entry.src}
-                    alt=""
+                    alt={entry.src.includes("/wood-") ? "나무 질감" : "이끼 질감"}
                     aria-hidden
                     className="new-grid-texture-media"
                     width={800}
