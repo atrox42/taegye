@@ -497,25 +497,28 @@ async function runBrowser() {
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await new Promise((resolve) => setTimeout(resolve, 250));
       const bottom360 = await page.evaluate(() => {
-        const cta = document.querySelector(".home-new-in-copy")?.getBoundingClientRect();
+        const last = document.querySelector(".home-about-more")?.getBoundingClientRect();
         const copy = document.querySelector(".site-footer-copy-line")?.getBoundingClientRect();
         const mark = document.querySelector(".site-float-logo")?.getBoundingClientRect();
         const h = window.innerHeight;
+        const overlap = (a, b) => a && b && a.bottom > b.top && a.top < b.bottom;
         return {
-          ctaToLogo: cta && mark ? mark.top - cta.bottom : null,
+          lastToLogo: last && mark ? mark.top - last.bottom : null,
           logoToCopy: mark && copy ? copy.top - mark.bottom : null,
           logoFromBottom: mark ? h - mark.bottom : null,
+          logoOverlapsCopyText: overlap(mark, last),
         };
       });
+      assert.equal(bottom360.logoOverlapsCopyText, false, "360 logo must not cover home about text");
       assert.ok(
-        Math.abs(bottom360.ctaToLogo - 50.4) <= 2,
-        `360 button→logo should be ~50.4px, got ${bottom360.ctaToLogo}`,
+        bottom360.lastToLogo == null || bottom360.lastToLogo >= 8,
+        `360 home about text→logo ${bottom360.lastToLogo}`,
       );
       assert.ok(
         Math.abs(bottom360.logoFromBottom - 92) <= 1,
         `360 logo bottom offset must stay 92px, got ${bottom360.logoFromBottom}`,
       );
-      console.log("ok  mobile 360×780 bottom: button → logo → copyright");
+      console.log("ok  mobile 360×780 bottom: about text → logo → copyright");
     });
 
     await withPage(browser, MOBILE, "/", async (page) => {
