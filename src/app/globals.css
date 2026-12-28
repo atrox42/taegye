@@ -2745,6 +2745,7 @@ select::-ms-expand {
 .home-new-in-panel > :not(.white-surface-fill):not(.canvas-white-fill),
 .home-new-in-track > :not(.white-surface-fill):not(.canvas-white-fill),
 .home-new-in-slide > :not(.white-surface-fill):not(.canvas-white-fill),
+.home-about > :not(.white-surface-fill):not(.canvas-white-fill),
 .site-header > :not(.canvas-white-fill),
 .site-menubar > :not(.canvas-white-fill),
 .site-menu > :not(.canvas-white-fill),
@@ -4779,7 +4780,7 @@ h1.sr-only {
   margin-top: 1.5rem;
 }
 
-.home-about-more {
+.home-about p.home-about-more {
   margin-top: 40px;
 }
 
