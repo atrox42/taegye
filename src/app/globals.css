@@ -243,6 +243,7 @@ body,
 .site-main,
 .home-hero,
 .home-new-in,
+.home-about,
 .pdp-rails,
 .pdp-rail,
 .home-new-in-visual,
@@ -253,6 +254,7 @@ body,
 .site-white-layer,
 .home-hero,
 .home-new-in,
+.home-about,
 main,
 .site-main,
 .site-page,
@@ -2760,6 +2762,7 @@ select::-ms-expand {
 .site-shell,
 .home-hero,
 .home-new-in,
+.home-about,
 .home-new-in-visual,
 .pdp-rails,
 .pdp-rail,
@@ -3201,6 +3204,7 @@ select::-ms-expand {
   .site-white-layer,
   .home-hero,
   .home-new-in,
+  .home-about,
   .site-menubar,
   .site-menu,
   .site-splash,
@@ -4739,5 +4743,69 @@ h1.sr-only {
   clip-path: inset(50%) !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
+
+/* Home crawlable copy. Type, ink, and gutter match FAQ and About. */
+.home-about {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  padding-top: 3.25rem;
+  padding-bottom: 6rem;
+  background-color: transparent !important;
+  background-image: none !important;
+  color-scheme: only light !important;
+  forced-color-adjust: none !important;
+}
+
+.home-about h2,
+.home-about h3,
+.home-about p {
+  margin: 0;
+}
+
+.home-about-lead {
+  margin-top: 1.5rem;
+}
+
+.home-about-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.home-about-item p.site-type-copy {
+  margin-top: 1.5rem;
+}
+
+.home-about-more {
+  margin-top: 40px;
+}
+
+.home-about a {
+  color: #111111 !important;
+  -webkit-text-fill-color: transparent !important;
+  background-image: var(--ink-111-image) !important;
+  background-repeat: repeat !important;
+  background-size: 8px 8px !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (min-width: 768px) {
+  .home-about {
+    padding-bottom: 8rem;
+  }
+
+  .home-about-lead {
+    margin-top: 2rem;
+  }
+
+  .home-about-item p.site-type-copy {
+    margin-top: 2rem;
+  }
 }
 

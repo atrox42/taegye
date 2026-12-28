@@ -431,31 +431,35 @@ async function runBrowser() {
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await new Promise((resolve) => setTimeout(resolve, 250));
       const bottom = await page.evaluate(() => {
-        const cta = document.querySelector(".home-new-in-copy")?.getBoundingClientRect();
+        const about = document.querySelector(".home-about")?.getBoundingClientRect();
+        const last = document.querySelector(".home-about-more")?.getBoundingClientRect();
         const footer = document.querySelector(".site-footer")?.getBoundingClientRect();
         const nav = document.querySelector(".site-footer-nav")?.getBoundingClientRect();
         const copy = document.querySelector(".site-footer-copy-line")?.getBoundingClientRect();
         const mark = document.querySelector(".site-float-logo")?.getBoundingClientRect();
         const h = window.innerHeight;
+        const overlap = (a, b) => a && b && a.bottom > b.top && a.top < b.bottom;
         return {
-          ctaBottom: cta?.bottom ?? null,
+          aboutBottom: about?.bottom ?? null,
+          lastBottom: last?.bottom ?? null,
           logoTop: mark?.top ?? null,
-          logoBottom: mark?.bottom ?? null,
           copyTop: copy?.top ?? null,
-          ctaToFooter: cta && footer ? footer.top - cta.bottom : null,
-          ctaToLogo: cta && mark ? mark.top - cta.bottom : null,
+          aboutToFooter: about && footer ? footer.top - about.bottom : null,
+          lastToLogo: last && mark ? mark.top - last.bottom : null,
           logoToCopy: mark && copy ? copy.top - mark.bottom : null,
           footerContentToPage: nav ? h - nav.bottom : null,
           logoFromBottom: mark ? h - mark.bottom : null,
           internal: copy && nav ? nav.top - copy.bottom : null,
+          logoOverlapsCopyText: overlap(mark, last),
         };
       });
-      assert.ok(bottom.ctaToFooter >= 105, `home CTA→footer ${bottom.ctaToFooter}`);
+      assert.ok(bottom.aboutToFooter >= 0, `home about→footer ${bottom.aboutToFooter}`);
       assert.ok(bottom.footerContentToPage >= 34, `home footer→page ${bottom.footerContentToPage}`);
       assert.ok(bottom.logoFromBottom >= 88, `home logo from bottom ${bottom.logoFromBottom}`);
+      assert.equal(bottom.logoOverlapsCopyText, false, "logo must not cover home about text");
       assert.ok(
-        Math.abs(bottom.ctaToLogo - 50.4) <= 2,
-        `button→logo should be ~50.4px (double 25.2), got ${bottom.ctaToLogo}`,
+        bottom.lastToLogo == null || bottom.lastToLogo >= 8,
+        `home about text→logo ${bottom.lastToLogo}`,
       );
       assert.ok(
         Math.abs(bottom.logoToCopy - 19.8) <= 1,
@@ -465,11 +469,7 @@ async function runBrowser() {
         Math.abs(bottom.logoFromBottom - 92) <= 1,
         `logo bottom offset must stay 92px, got ${bottom.logoFromBottom}`,
       );
-      assert.ok(
-        bottom.ctaToFooter > bottom.internal,
-        `CTA gap ${bottom.ctaToFooter} should exceed footer internal ${bottom.internal}`,
-      );
-      console.log("ok  mobile home bottom: button → logo → copyright, no overlap");
+      console.log("ok  mobile home bottom: about text → logo → copyright, no overlap");
     });
 
     await withPage(browser, MOBILE_360, "/", async (page) => {

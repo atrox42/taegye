@@ -43,7 +43,7 @@ export function FloatLogo() {
     <Link ref={logoRef} href="/" className="site-float-logo" aria-label={`${SITE_NAME} home`}>
       <CanvasLogo
         src="/logo-taegye.png"
-        alt=""
+        alt="TAEGYE 태계"
         width={67}
         height={43}
         align="center"

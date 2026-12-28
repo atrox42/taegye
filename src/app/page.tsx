@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { HomeAbout } from "@/components/home-about";
 import { HomeHero } from "@/components/home-hero";
 import { HomeNewIn } from "@/components/home-new-in";
 import { parseHeroScales, shuffleHeroScales } from "@/lib/hero-scale";
@@ -31,6 +32,7 @@ export default async function HomePage({
       <link rel="preload" as="image" href={HERO_CLIPS[0].poster} fetchPriority="high" />
       <HomeHero scales={scales} />
       <HomeNewIn />
+      <HomeAbout />
     </>
   );
 }
